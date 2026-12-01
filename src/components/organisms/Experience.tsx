@@ -1,4 +1,3 @@
-import { Reveal } from '../molecules/Reveal'
 import { SectionHeading } from '../molecules/SectionHeading'
 import { TimelineItem } from '../molecules/TimelineItem'
 import { timeline } from '../../data/experience'
@@ -6,21 +5,23 @@ import styles from './Experience.module.css'
 
 export function Experience() {
   return (
-    <section id="experiencia" className="section" aria-labelledby="experiencia-title">
+    <section id="trayectoria" className="section" aria-labelledby="trayectoria-title">
       <div className="container">
         <SectionHeading
           eyebrow="$ git log --oneline"
-          title="Experiencia y formación"
-          titleId="experiencia-title"
+          title={
+            <>
+              Trayectoria y <span className="gradient-text">formación</span>
+            </>
+          }
+          titleId="trayectoria-title"
         />
 
-        <Reveal>
-          <ol className={styles.timeline}>
-            {timeline.map((entry) => (
-              <TimelineItem key={entry.id} entry={entry} />
-            ))}
-          </ol>
-        </Reveal>
+        <ol className={styles.timeline}>
+          {timeline.map((entry, index) => (
+            <TimelineItem key={entry.id} entry={entry} delay={index * 0.08} />
+          ))}
+        </ol>
       </div>
     </section>
   )

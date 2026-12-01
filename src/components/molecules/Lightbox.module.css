@@ -1,0 +1,107 @@
+.dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 64px 16px 24px;
+  border: none;
+  background-color: transparent;
+  color: var(--color-white);
+}
+
+.dialog[open] {
+  display: grid;
+  place-items: center;
+}
+
+.dialog::backdrop {
+  background-color: rgba(3, 5, 10, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: min(1200px, 100%);
+  max-height: 100%;
+  pointer-events: none;
+}
+
+.image,
+.mobile {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 150px);
+  border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+}
+
+.mobile {
+  border-radius: 28px;
+}
+
+.caption {
+  display: flex;
+  gap: 16px;
+  font-size: 0.95rem;
+  pointer-events: auto;
+}
+
+.count {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+
+.control {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-white);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.control:hover {
+  background-color: rgba(34, 211, 238, 0.15);
+  border-color: var(--color-cyan);
+}
+
+.close {
+  top: 14px;
+  right: 14px;
+}
+
+.prev,
+.next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.prev {
+  left: 12px;
+}
+
+.next {
+  right: 12px;
+}
+
+@media (max-width: 640px) {
+  .prev,
+  .next {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+}

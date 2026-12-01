@@ -1,7 +1,7 @@
 .item {
   position: relative;
-  padding-left: 36px;
-  padding-bottom: 36px;
+  padding-left: 44px;
+  padding-bottom: 40px;
 }
 
 .item:last-child {
@@ -12,11 +12,11 @@
 .item::before {
   content: '';
   position: absolute;
-  left: 5px;
-  top: 8px;
-  bottom: 0;
-  width: 1px;
-  background-color: var(--color-border);
+  left: 15px;
+  top: 34px;
+  bottom: 4px;
+  width: 2px;
+  background: linear-gradient(var(--color-border-strong), transparent);
 }
 
 .item:last-child::before {
@@ -26,34 +26,46 @@
 .marker {
   position: absolute;
   left: 0;
-  top: 5px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background-color: var(--color-white);
-  box-shadow: 0 0 0 4px var(--color-black);
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-cyan);
+}
+
+.formacion {
+  color: var(--color-violet);
 }
 
 .content {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: 20px 22px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
 }
 
 .period {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--color-muted);
+  color: var(--color-cyan);
 }
 
 .title {
-  font-size: 1.12rem;
+  font-size: 1.15rem;
 }
 
 .place {
   font-size: 0.9rem;
   color: var(--color-text);
+}
+
+.description {
+  margin-top: 4px;
 }

@@ -1,0 +1,12 @@
+.mono {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--logo-color);
+  color: var(--logo-color);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}

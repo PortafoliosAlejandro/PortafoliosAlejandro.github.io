@@ -1,11 +1,13 @@
 .terminal {
   width: 100%;
   max-width: 620px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius);
-  background-color: var(--color-surface);
+  background-color: rgba(10, 14, 24, 0.85);
+  backdrop-filter: blur(10px);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(34, 211, 238, 0.08),
+    0 0 80px rgba(96, 165, 250, 0.12);
 }
 
 .header {
@@ -14,7 +16,7 @@
   gap: 12px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-black);
+  background-color: rgba(5, 7, 13, 0.8);
 }
 
 .dots {
@@ -26,7 +28,15 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 1px solid var(--color-muted);
+  background-color: #f87171;
+}
+
+.dot:nth-child(2) {
+  background-color: #fbbf24;
+}
+
+.dot:nth-child(3) {
+  background-color: #34d399;
 }
 
 .caption {
@@ -37,7 +47,7 @@
 
 .body {
   padding: 18px 16px;
-  min-height: 172px;
+  min-height: 252px;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.9;
@@ -48,12 +58,12 @@
 }
 
 .prompt {
-  color: var(--color-white);
+  color: var(--color-cyan);
   font-weight: 500;
 }
 
 .output {
-  color: var(--color-muted);
+  color: var(--color-text);
 }
 
 .cursor {
@@ -62,7 +72,7 @@
   height: 1.05em;
   margin-left: 2px;
   vertical-align: text-bottom;
-  background-color: var(--color-white);
+  background-color: var(--color-cyan);
   animation: blink 1s step-end infinite;
 }
 

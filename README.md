@@ -1,9 +1,10 @@
 # Portafolio Web Personal — Alejandro
 
 Portafolio de una sola página para **Alejandro**, desarrollador web fullstack de
-Villavicencio, Colombia. Construido con React 19 + Vite + TypeScript, con una
-paleta en blanco y negro, animaciones suaves y enfoque en accesibilidad y
-rendimiento.
+Villavicencio, Colombia. Construido con React 19 + Vite + TypeScript, con tema
+oscuro y acentos en degradado cian → violeta, logos reales de tecnologías,
+galería de capturas del Marketplace, animaciones suaves y enfoque en
+accesibilidad y rendimiento.
 
 > La especificación completa del proyecto vive en [`spec.md`](./spec.md).
 
@@ -19,7 +20,8 @@ rendimiento.
 | Animaciones        | Framer Motion (`motion/react`)          |
 | Animación al scroll| `react-intersection-observer`           |
 | Iconos             | `lucide-react`                          |
-| Tipografía         | Google Fonts: Inter + Fira Code         |
+| Logos de marcas    | `simple-icons`                          |
+| Tipografía         | Google Fonts: Space Grotesk + Inter + Fira Code |
 
 ## Requisitos
 
@@ -40,16 +42,18 @@ npm run lint    # analiza el código (oxlint)
 
 ```
 src/
-├── assets/                 # Recursos importables (ver src/assets/README.md)
+├── assets/                 # Recursos importables (capturas de Marketplace en assets/marketplace)
 ├── data/                   # Contenido editable
 │   ├── profile.ts          # Datos personales, enlaces, sobre mí, terminal
-│   ├── skills.ts           # Tecnologías agrupadas
-│   ├── projects.ts         # Proyectos destacados
-│   └── experience.ts       # Experiencia y formación (línea de tiempo)
+│   ├── services.ts         # Servicios para negocios
+│   ├── tech.ts             # Catálogo de tecnologías con logo y color
+│   ├── skills.ts           # Tecnologías agrupadas por área y nivel
+│   ├── projects.ts         # Marketplace, Sistema POS y otros proyectos
+│   └── experience.ts       # Trayectoria y formación (línea de tiempo)
 ├── components/
-│   ├── atoms/              # Button, Tag, Title, Text, Icon, GithubIcon
-│   ├── molecules/          # ProjectCard, SkillBar, NavLink, TypingText, ...
-│   ├── organisms/          # Navbar, Hero, About, Skills, Projects, ...
+│   ├── atoms/              # Button, Tag, Title, Text, Icon, GithubIcon, TechLogo
+│   ├── molecules/          # ProjectCard, ServiceCard, TechTile, Lightbox, PosMockup, ...
+│   ├── organisms/          # Navbar, Hero, TechMarquee, Services, Projects, ...
 │   └── templates/          # MainLayout
 ├── hooks/                  # useScrollPosition, useReducedMotion, useTyping, useActiveSection
 ├── pages/                  # Home, NotFound

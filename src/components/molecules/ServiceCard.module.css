@@ -1,0 +1,121 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 28px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  isolation: isolate;
+  transition: transform var(--transition);
+}
+
+/* Borde en degradado que se ilumina al pasar el cursor. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(160deg, var(--color-border-strong), var(--color-border) 40%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: background var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card:hover::before {
+  background: var(--gradient-accent);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background-image: var(--gradient-accent);
+  color: #04121a;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.25);
+}
+
+.number {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-border-strong);
+}
+
+.title {
+  margin-top: 6px;
+  font-size: 1.3rem;
+}
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  flex-grow: 1;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.check {
+  flex-shrink: 0;
+  color: var(--color-green);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.primary,
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.primary {
+  color: var(--color-cyan);
+}
+
+.primary:hover,
+.link:hover {
+  color: var(--color-white);
+}
+
+.link {
+  color: var(--color-muted);
+}

@@ -5,20 +5,17 @@
   z-index: 40;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--color-border);
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background-color: var(--color-surface);
-  color: var(--color-white);
-  transition:
-    border-color var(--transition-fast),
-    background-color var(--transition-fast);
+  background-image: var(--gradient-accent);
+  color: #04121a;
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
+  transition: transform var(--transition-fast);
 }
 
 .button:hover {
-  border-color: var(--color-white);
-  background-color: var(--color-black);
+  transform: translateY(-3px);
 }
 
 @media (min-width: 768px) {

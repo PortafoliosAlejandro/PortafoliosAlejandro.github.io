@@ -1,0 +1,89 @@
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+/* Brillo con el color de la marca al pasar el cursor. */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 50%, var(--brand), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.tile:hover::before {
+  opacity: 0.12;
+}
+
+.logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: var(--color-black);
+  border: 1px solid var(--color-border);
+}
+
+.info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--color-white);
+  font-size: 0.96rem;
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.steps {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.on,
+.off {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.on {
+  background-color: var(--brand);
+}
+
+.off {
+  background-color: var(--color-border-strong);
+}
