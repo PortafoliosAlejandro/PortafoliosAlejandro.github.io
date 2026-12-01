@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react'
 import { Icon } from '../atoms/Icon'
 import { Reveal } from '../molecules/Reveal'
 import { SectionHeading } from '../molecules/SectionHeading'
-import { SkillBar } from '../molecules/SkillBar'
+import { TechTile } from '../molecules/TechTile'
 import { skillGroups } from '../../data/skills'
 import styles from './Skills.module.css'
 
@@ -20,8 +20,12 @@ export function Skills() {
       <div className="container">
         <SectionHeading
           eyebrow="$ cat stack.txt"
-          title="Tecnologías"
-          description="Herramientas con las que construyo, organizadas por área. Los niveles son orientativos (Básico, Intermedio, Avanzado)."
+          title={
+            <>
+              Mi <span className="gradient-text">stack</span>
+            </>
+          }
+          description="Herramientas con las que construyo, organizadas por área. Los niveles son orientativos: Básico, Intermedio y Avanzado."
           titleId="tecnologias-title"
         />
 
@@ -40,7 +44,7 @@ export function Skills() {
 
               <ul className={styles.list}>
                 {group.skills.map((skill) => (
-                  <SkillBar key={skill.name} skill={skill} />
+                  <TechTile key={skill.tech} skill={skill} />
                 ))}
               </ul>
             </Reveal>

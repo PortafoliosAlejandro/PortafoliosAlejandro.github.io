@@ -5,8 +5,8 @@ type ButtonProps = {
   children: ReactNode
   /** Si se indica, se renderiza como enlace `<a>`. */
   href?: string
-  variant?: 'primary' | 'outline'
-  size?: 'md' | 'sm'
+  variant?: 'primary' | 'outline' | 'ghost'
+  size?: 'lg' | 'md' | 'sm'
   /** Fuerza el estado deshabilitado (por ejemplo, si falta el CV). */
   disabled?: boolean
   /** Fuerza el atributo `download` del enlace. */
@@ -69,7 +69,6 @@ export function Button({
       disabled={disabled}
       aria-label={ariaLabel}
       onClick={onClick}
-      aria-disabled={disabled || undefined}
     >
       {content}
     </button>

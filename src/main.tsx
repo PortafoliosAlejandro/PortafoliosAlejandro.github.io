@@ -5,7 +5,7 @@ import App from './App.tsx'
 import './styles/variables.css'
 import './styles/global.css'
 
-// `BASE_URL` es '/' en dev y '/portafolios/' en el build de GitHub Pages.
+// `BASE_URL` es "/" porque el sitio se publica en la raíz de <org>.github.io.
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
 createRoot(document.getElementById('root')!).render(

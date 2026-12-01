@@ -1,19 +1,86 @@
 .footer {
   border-top: 1px solid var(--color-border);
-  padding-block: 40px;
+  padding-block: 48px 32px;
+  background-color: rgba(5, 7, 13, 0.6);
 }
 
 .inner {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
 }
 
-.meta {
-  color: var(--color-muted);
-  font-size: 0.9rem;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-image: var(--gradient-accent);
+  color: #04121a;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
 }
 
 .name {
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--color-white);
-  font-weight: 600;
+}
+
+.role {
+  font-size: 0.86rem;
+  color: var(--color-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.links a:hover {
+  color: var(--color-cyan);
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-white);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.social a:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.copy {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.84rem;
+  color: var(--color-muted);
 }

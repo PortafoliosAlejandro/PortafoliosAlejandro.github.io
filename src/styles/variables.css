@@ -1,30 +1,48 @@
-/* Tokens de color y tipografía — solo escala de grises. */
+/* Tokens de diseño: fondo oscuro con acentos en degradado cian → violeta. */
 :root {
-  /* Colores */
-  --color-black: #000000;
-  --color-surface: #111111;
-  --color-border: #333333;
-  --color-muted: #9a9a9a;
-  --color-text: #cccccc;
-  --color-white: #ffffff;
+  /* Fondos y superficies */
+  --color-black: #05070d;
+  --color-bg: #070a12;
+  --color-surface: #0d121d;
+  --color-surface-2: #131a28;
+  --color-border: #1f2838;
+  --color-border-strong: #2e3a50;
+
+  /* Texto */
+  --color-muted: #8b97ad;
+  --color-text: #c9d2e3;
+  --color-white: #f5f7fb;
+
+  /* Acentos */
+  --color-cyan: #22d3ee;
+  --color-blue: #60a5fa;
+  --color-violet: #a78bfa;
+  --color-pink: #f472b6;
+  --color-green: #34d399;
+  --color-accent: var(--color-cyan);
+  --gradient-accent: linear-gradient(120deg, #22d3ee 0%, #60a5fa 45%, #a78bfa 100%);
+  --gradient-warm: linear-gradient(120deg, #a78bfa 0%, #f472b6 100%);
 
   /* Tipografía */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-mono: 'Fira Code', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   /* Layout */
-  --container: 1120px;
-  --nav-height: 68px;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --radius-lg: 20px;
+  --container: 1180px;
+  --nav-height: 72px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
 
-  /* Sombras (en gris, sin color de marca) */
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03);
-  --shadow-card-hover: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--color-white);
+  /* Sombras */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(96, 165, 250, 0.45),
+    0 0 40px rgba(34, 211, 238, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(96, 165, 250, 0.35), 0 10px 40px rgba(34, 211, 238, 0.25);
 
   /* Transiciones */
-  --transition-fast: 200ms ease;
-  --transition: 300ms ease;
+  --transition-fast: 180ms ease;
+  --transition: 300ms cubic-bezier(0.22, 1, 0.36, 1);
   --transition-slow: 600ms ease;
 }

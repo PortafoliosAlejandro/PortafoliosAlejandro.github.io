@@ -1,55 +1,67 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   height: 100%;
-  padding: 24px;
-  background-color: var(--color-surface);
+  padding: 26px;
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   transition:
     transform var(--transition),
     border-color var(--transition),
-    box-shadow var(--transition),
-    background-color var(--transition);
+    box-shadow var(--transition);
 }
 
 .card:hover,
 .card:focus-within {
   transform: translateY(-6px);
-  border-color: var(--color-white);
   box-shadow: var(--shadow-card-hover);
-}
-
-.card:active {
-  transform: translateY(-2px);
 }
 
 .top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
-.index {
+.icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background-color: var(--color-black);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  color: var(--color-white);
 }
 
-.title {
-  margin: 0;
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(167, 139, 250, 0.1);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-violet);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.tagline {
+  color: var(--color-white);
+  font-weight: 500;
 }
 
 .description {
-  flex-grow: 1;
+  margin-top: 2px;
 }
 
 .tags {
@@ -61,8 +73,8 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 16px;
+  gap: 16px;
+  padding-top: 18px;
   border-top: 1px solid var(--color-border);
 }
 
@@ -70,12 +82,20 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--color-white);
-  transition: opacity var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
 .action:hover {
-  opacity: 0.7;
+  color: var(--color-cyan);
+}
+
+.arrow {
+  transition: transform var(--transition-fast);
+}
+
+.action:hover .arrow {
+  transform: translate(2px, -2px);
 }

@@ -1,7 +1,9 @@
+import type { TechId } from './tech'
+
 /** Niveles orientativos de dominio de una tecnología. */
 export type SkillLevel = 'Básico' | 'Intermedio' | 'Avanzado'
 
-export type Skill = { name: string; level: SkillLevel }
+export type Skill = { tech: TechId; level: SkillLevel }
 
 export type SkillGroup = { id: string; title: string; skills: Skill[] }
 
@@ -11,49 +13,50 @@ export const skillGroups: SkillGroup[] = [
     id: 'frontend',
     title: 'Frontend',
     skills: [
-      { name: 'HTML5', level: 'Avanzado' },
-      { name: 'CSS3', level: 'Avanzado' },
-      { name: 'JavaScript', level: 'Intermedio' },
-      { name: 'React', level: 'Intermedio' },
-      { name: 'Vite', level: 'Intermedio' },
+      { tech: 'html', level: 'Avanzado' },
+      { tech: 'css', level: 'Avanzado' },
+      { tech: 'javascript', level: 'Intermedio' },
+      { tech: 'react', level: 'Intermedio' },
+      { tech: 'vite', level: 'Intermedio' },
+      { tech: 'ejs', level: 'Intermedio' },
     ],
   },
   {
     id: 'backend',
-    title: 'Backend',
+    title: 'Backend y datos',
     skills: [
-      { name: 'Node.js', level: 'Intermedio' },
-      { name: 'Express', level: 'Intermedio' },
-      { name: 'MySQL', level: 'Intermedio' },
-      { name: 'Knex', level: 'Intermedio' },
+      { tech: 'node', level: 'Intermedio' },
+      { tech: 'express', level: 'Intermedio' },
+      { tech: 'mysql', level: 'Intermedio' },
+      { tech: 'knex', level: 'Intermedio' },
     ],
   },
   {
     id: 'herramientas',
-    title: 'Herramientas y otros',
+    title: 'Escritorio y herramientas',
     skills: [
-      { name: 'Python', level: 'Intermedio' },
-      { name: 'Flet', level: 'Intermedio' },
-      { name: 'Git', level: 'Intermedio' },
+      { tech: 'python', level: 'Intermedio' },
+      { tech: 'flet', level: 'Intermedio' },
+      { tech: 'git', level: 'Intermedio' },
+      { tech: 'github', level: 'Intermedio' },
     ],
   },
   {
     id: 'aprendiendo',
     title: 'Aprendiendo ahora',
     skills: [
-      { name: 'React 19', level: 'Básico' },
-      { name: 'Express 5', level: 'Básico' },
-      { name: 'TypeScript', level: 'Básico' },
-      { name: 'JWT', level: 'Básico' },
-      { name: 'Bcrypt', level: 'Básico' },
-      { name: 'Atomic Design', level: 'Básico' },
+      { tech: 'typescript', level: 'Básico' },
+      { tech: 'jwt', level: 'Básico' },
+      { tech: 'bcrypt', level: 'Básico' },
+      { tech: 'reactRouter', level: 'Básico' },
+      { tech: 'atomic', level: 'Básico' },
     ],
   },
 ]
 
-/** Peso (0–100) usado para el ancho de las barras de nivel. */
-export const levelWeights: Record<SkillLevel, number> = {
-  Básico: 42,
-  Intermedio: 70,
-  Avanzado: 92,
+/** Número de segmentos encendidos (de 3) para cada nivel. */
+export const levelSteps: Record<SkillLevel, number> = {
+  Básico: 1,
+  Intermedio: 2,
+  Avanzado: 3,
 }

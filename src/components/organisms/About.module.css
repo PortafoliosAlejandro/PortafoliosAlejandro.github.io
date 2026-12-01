@@ -10,10 +10,18 @@
   max-width: 62ch;
 }
 
+.text > :first-child {
+  margin-bottom: 0;
+}
+
 .cards {
   display: grid;
   gap: 16px;
   grid-template-columns: 1fr;
+}
+
+.cards > * {
+  height: 100%;
 }
 
 @media (min-width: 560px) {
@@ -24,8 +32,8 @@
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 0.9fr;
     gap: 64px;
-    align-items: start;
+    align-items: center;
   }
 }

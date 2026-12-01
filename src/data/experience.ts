@@ -4,29 +4,40 @@ export type TimelineEntry = {
   title: string
   place: string
   description: string
-  /** Distingue formación de experiencia laboral. */
+  /** Distingue formación de experiencia (proyectos y productos). */
   kind: 'experiencia' | 'formacion'
 }
 
-// TODO: reemplazar con experiencia real
-// Los datos de abajo son un ejemplo para maquetar la línea de tiempo.
+/**
+ * Trayectoria basada en los proyectos publicados en GitHub.
+ * Agrega aquí empleos o estudios formales con sus fechas reales.
+ */
 export const timeline: TimelineEntry[] = [
   {
-    id: 'ejemplo-1',
-    period: '2024 — Presente',
-    title: 'Desarrollador Fullstack (proyectos propios)',
-    place: 'Proyectos personales',
+    id: 'productos',
+    period: '2026 — Presente',
+    title: 'Desarrollador de producto: Marketplace + Sistema POS',
+    place: 'Proyecto propio',
     description:
-      'Desarrollo de aplicaciones fullstack con React, Node.js/Express y MySQL. Práctica continua de buenas prácticas, arquitectura y APIs REST.',
+      'Diseño y desarrollo de una tienda en línea (Node.js, Express, EJS, MySQL) y de un punto de venta de escritorio (Python, Flet) que comparten inventario y clientes. Pedidos, pagos, roles, reportes y documentos PDF.',
     kind: 'experiencia',
   },
   {
-    id: 'ejemplo-2',
-    period: '2023 — 2024',
+    id: 'fullstack',
+    period: '2026',
+    title: 'Aplicaciones fullstack con roles y autenticación',
+    place: 'Proyectos personales · Apirest',
+    description:
+      'CRUD completo de productos y usuarios, autenticación, control de roles y vistas EJS sobre MySQL. Práctica de arquitectura, APIs REST y buenas prácticas.',
+    kind: 'experiencia',
+  },
+  {
+    id: 'formacion',
+    period: 'Continua',
     title: 'Formación en desarrollo web',
     place: 'Estudio autodidacta y cursos',
     description:
-      'De HTML, CSS y JavaScript hasta Node.js + MySQL. Bases de programación, bases de datos y control de versiones con Git.',
+      'De HTML, CSS y JavaScript hasta Node.js + MySQL. Hoy: React 19, Express 5, TypeScript, JWT y Atomic Design.',
     kind: 'formacion',
   },
 ]

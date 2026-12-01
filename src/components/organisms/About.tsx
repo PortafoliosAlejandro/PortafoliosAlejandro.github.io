@@ -9,14 +9,17 @@ export function About() {
   return (
     <section id="sobre-mi" className="section" aria-labelledby="sobre-mi-title">
       <div className="container">
-        <SectionHeading
-          eyebrow="$ whoami"
-          title="Sobre mí"
-          titleId="sobre-mi-title"
-        />
-
         <div className={styles.grid}>
           <Reveal className={styles.text}>
+            <SectionHeading
+              eyebrow="$ whoami"
+              title={
+                <>
+                  Sobre <span className="gradient-text">mí</span>
+                </>
+              }
+              titleId="sobre-mi-title"
+            />
             {aboutParagraphs.map((paragraph) => (
               <Text key={paragraph} size="lg">
                 {paragraph}

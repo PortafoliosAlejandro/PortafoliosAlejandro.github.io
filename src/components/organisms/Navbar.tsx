@@ -11,6 +11,12 @@ import styles from './Navbar.module.css'
 
 const sectionIds = navItems.map((item) => item.id)
 
+/**
+ * Las anclas incluyen la raíz (`/#seccion`) para que también funcionen desde
+ * otras rutas, como la página 404.
+ */
+const sectionHref = (id: string) => `${import.meta.env.BASE_URL}#${id}`
+
 function CvButton({ block = false }: { block?: boolean }) {
   return (
     <Button
@@ -32,33 +38,48 @@ export function Navbar() {
   const activeId = useActiveSection(sectionIds)
   const reduced = useReducedMotion()
 
-  // Bloquea el scroll del body mientras el menú móvil está abierto.
+  // Mientras el menú móvil está abierto: bloquea el scroll, cierra con Escape
+  // y se cierra solo si la ventana pasa a tamaño escritorio.
   useEffect(() => {
     if (!open) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const handleResize = () => {
+      if (desktop.matches) setOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKey)
+    desktop.addEventListener('change', handleResize)
     return () => {
       document.body.style.overflow = previous
+      window.removeEventListener('keydown', handleKey)
+      desktop.removeEventListener('change', handleResize)
     }
   }, [open])
 
   const close = () => setOpen(false)
 
   return (
-    <header className={[styles.header, scrolled && styles.scrolled].filter(Boolean).join(' ')}>
+    <header
+      className={[styles.header, (scrolled || open) && styles.scrolled].filter(Boolean).join(' ')}
+    >
       <nav className={`container ${styles.nav}`} aria-label="Navegación principal">
-        <a href="#inicio" className={styles.logo} onClick={close} aria-label="Ir al inicio">
-          A<span aria-hidden="true">.</span>
+        <a href={sectionHref('inicio')} className={styles.logo} onClick={close} aria-label="Ir al inicio">
+          <span className={styles.logoMark}>A</span>
+          <span className={styles.logoText}>
+            alejandro<span className={styles.logoDot}>.dev</span>
+          </span>
         </a>
 
         <ul className={styles.links}>
           {navItems.map((item) => (
             <li key={item.id}>
-              <NavLink
-                href={`#${item.id}`}
-                label={item.label}
-                active={activeId === item.id}
-              />
+              <NavLink href={sectionHref(item.id)} label={item.label} active={activeId === item.id} />
             </li>
           ))}
         </ul>
@@ -75,7 +96,7 @@ export function Navbar() {
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </nav>
 
@@ -93,7 +114,7 @@ export function Navbar() {
               {navItems.map((item) => (
                 <li key={item.id}>
                   <NavLink
-                    href={`#${item.id}`}
+                    href={sectionHref(item.id)}
                     label={item.label}
                     active={activeId === item.id}
                     onClick={close}
