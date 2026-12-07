@@ -131,7 +131,7 @@ Tres tarjetas, una por proyecto. Cada tarjeta muestra: título, descripción cor
 - Etiquetas: React 19, Vite, React Router, Express 5, Knex, MySQL, TypeScript
 
 **Proyecto 2 — Sistema POS**
-- Enlace: https://github.com/pulposky/Sistema_POS
+- Enlace: https://github.com/pulposky/Sistema_POS-demo
 - Descripción: Sistema de punto de venta en Python con Flet para gestión de ventas, remisiones, clientes y productos. Incluye inventario en tiempo real, control de caja y generación de facturas PDF. Instalador con PyInstaller. Se conecta con el Marketplace Web compartiendo la base de datos `senapdv`.
 - Etiquetas: Python, Flet, MySQL, PyInstaller, PDF
 

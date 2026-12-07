@@ -78,17 +78,19 @@ export const sistemaPos: Project = {
   description:
     'Aplicación de escritorio para la caja diaria: rápida, con atajos de teclado, multiusuario y con documentos listos para imprimir. Comparte la base de datos con el Marketplace, así que inventario y clientes se mantienen sincronizados entre el mostrador y la web.',
   highlights: [
-    'Caja ultrarrápida con atajos F1–F9',
+    'Caja ultrarrápida con atajos F1–F12',
+    'Caja por turno con cierre que cuadra y se exporta a Excel',
+    'Cobro en efectivo, transferencia, Nequi, tarjeta, mixto o crédito',
+    'Permisos por cajero con clave de administrador y bitácora',
     'Facturas y remisiones en PDF de 58 mm y ticket térmico',
     'Entrega de apartados hechos en el Marketplace',
-    'Roles Administrador y Facturador con bcrypt',
     'Reportes de inventario en Excel',
     'Empaquetado como un único .exe',
   ],
   tech: ['python', 'flet', 'mysql', 'pyinstaller'],
-  repo: 'https://github.com/pulposky/Sistema_POS',
-  repoLabel: 'Ver código',
-  badge: 'Código abierto · MIT',
+  repo: 'https://github.com/pulposky/Sistema_POS-demo',
+  repoLabel: 'Ver presentación',
+  badge: 'Producto comercial',
 }
 
 /** Otros proyectos (tarjetas). */
