@@ -3,11 +3,11 @@ import { Button } from '../atoms/Button'
 import { GithubIcon } from '../atoms/GithubIcon'
 import { Tag } from '../atoms/Tag'
 import { TechLogo } from '../atoms/TechLogo'
-import { PosMockup } from '../molecules/PosMockup'
 import { Reveal } from '../molecules/Reveal'
 import { mailto } from '../../data/profile'
 import { sistemaPos } from '../../data/projects'
 import { tech } from '../../data/tech'
+import { ShotGallery } from './ShotGallery'
 import styles from './Showcase.module.css'
 
 /** Segundo producto: Sistema POS de escritorio, conectado al Marketplace. */
@@ -53,14 +53,17 @@ export function PosShowcase() {
       </Reveal>
 
       <Reveal delay={0.1} className={styles.media}>
-        <PosMockup />
+        <ShotGallery
+          shots={sistemaPos.gallery ?? []}
+          bar={(caption) => `Herrajes Don Tomás · POS — ${caption}`}
+          label="Capturas del Sistema POS"
+        />
         <div className={styles.sync}>
           <ArrowLeftRight size={18} aria-hidden="true" />
           <span>
             Mismo inventario y clientes que el <a href="#marketplace">Marketplace</a>
           </span>
         </div>
-        <p className={styles.caption}>Ilustración de la pantalla de venta</p>
       </Reveal>
     </article>
   )

@@ -5,6 +5,12 @@ import panelProductos from '../assets/marketplace/panel-productos.webp'
 import panel from '../assets/marketplace/panel.webp'
 import pedidosCliente from '../assets/marketplace/pedidos-cliente.webp'
 import producto from '../assets/marketplace/producto.webp'
+import posCierre from '../assets/pos/cierre-caja.webp'
+import posCobrar from '../assets/pos/cobrar.webp'
+import posFacturas from '../assets/pos/facturas.webp'
+import posInventario from '../assets/pos/inventario.webp'
+import posPanel from '../assets/pos/panel-admin.webp'
+import posVender from '../assets/pos/vender.webp'
 import type { TechId } from './tech'
 
 /** Captura de pantalla de un proyecto. */
@@ -39,6 +45,7 @@ export type Project = {
 }
 
 const desktop = { width: 1366, height: 800, device: 'desktop' } as const
+const ventana = { width: 1366, height: 718, device: 'desktop' } as const
 
 /** Producto principal: tienda en línea con panel de administración. */
 export const marketplace: Project = {
@@ -91,6 +98,14 @@ export const sistemaPos: Project = {
   repo: 'https://github.com/pulposky/Sistema_POS-demo',
   repoLabel: 'Ver presentación',
   badge: 'Producto comercial',
+  gallery: [
+    { src: posVender, alt: 'Pantalla de venta con productos en el carrito y total a cobrar', caption: 'Vender', ...ventana },
+    { src: posCobrar, alt: 'Cobro en efectivo con el cambio calculado', caption: 'Cobro con cambio (F2)', ...ventana },
+    { src: posCierre, alt: 'Cierre de caja por turno que cuadra', caption: 'Cierre de caja', ...ventana },
+    { src: posFacturas, alt: 'Lista de facturas con filtros y exportación a Excel', caption: 'Facturas con filtros', ...ventana },
+    { src: posInventario, alt: 'Inventario con stock, entradas, compras y ventas', caption: 'Inventario', ...ventana },
+    { src: posPanel, alt: 'Panel del administrador con ventas del día y stock bajo', caption: 'Panel del administrador', ...ventana },
+  ],
 }
 
 /** Otros proyectos (tarjetas). */
