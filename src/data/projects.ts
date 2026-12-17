@@ -53,7 +53,7 @@ export const marketplace: Project = {
   title: 'Marketplace',
   tagline: 'Tienda en línea con pedidos, pagos en tienda y panel de administración.',
   description:
-    'Tus clientes exploran el catálogo, hacen su pedido en segundos y pagan en efectivo, transferencia, Nequi, Daviplata o datáfono. El negocio administra productos, ofertas, pedidos, clientes e inventario desde un panel con estadísticas. Demo: "Herrajes Don Tomás" con 2.000 productos.',
+    'Tus clientes exploran el catálogo, hacen su pedido en segundos y pagan en efectivo, transferencia, Nequi, Daviplata o datáfono. El negocio administra productos, ofertas, pedidos, clientes e inventario desde un panel con estadísticas. Demo: "TecnoMarket", tienda de tecnología con 2.000 productos.',
   highlights: [
     'Catálogo con búsqueda, filtros, ofertas y paginación',
     'Pedidos con número, seguimiento por pasos y comprobante PDF',
@@ -67,7 +67,7 @@ export const marketplace: Project = {
   repoLabel: 'Ver presentación',
   badge: 'Producto comercial',
   gallery: [
-    { src: inicio, alt: 'Página de inicio de la tienda demo Herrajes Don Tomás', caption: 'Inicio de la tienda', ...desktop },
+    { src: inicio, alt: 'Página de inicio de la tienda demo TecnoMarket', caption: 'Inicio de la tienda', ...desktop },
     { src: catalogo, alt: 'Catálogo con filtros por categoría, precio y ofertas', caption: 'Catálogo con filtros', ...desktop },
     { src: producto, alt: 'Detalle de producto con presentaciones y precio', caption: 'Detalle del producto', ...desktop },
     { src: pedidosCliente, alt: 'Seguimiento de pedidos del cliente por pasos', caption: 'Mis pedidos (cliente)', ...desktop },

@@ -64,7 +64,7 @@ export function MarketplaceShowcase() {
       <Reveal delay={0.1} className={styles.media}>
         <ShotGallery
           shots={marketplace.gallery ?? []}
-          bar={(caption) => `herrajes-don-tomas.tienda/${slug(caption)}`}
+          bar={(caption) => `tecnomarket.tienda/${slug(caption)}`}
           label="Capturas de Marketplace"
         />
       </Reveal>
