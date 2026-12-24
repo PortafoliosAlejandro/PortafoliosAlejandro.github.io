@@ -17,12 +17,10 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.top}>
-          <div>
-            <p className={styles.quote}>{profile.quote}</p>
-            <p className={styles.signature}>
-              <strong>{profile.name}</strong>
-              {profile.role}, {profile.location}
-            </p>
+          <div className={styles.signature}>
+            <p className={styles.name}>{profile.name}</p>
+            <p className={styles.role}>{profile.role}</p>
+            <p>{profile.location}</p>
           </div>
 
           <div className={styles.columns}>

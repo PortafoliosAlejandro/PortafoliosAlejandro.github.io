@@ -13,7 +13,7 @@ function Media({ project }: { project: SideProject }) {
   if (image) {
     return (
       <div className={`${styles.media} ${project.contain ? styles.contain : ''}`}>
-        <img {...image} alt={image.alt} sizes="(min-width: 768px) 56vw, 94vw" loading="lazy" decoding="async" />
+        <img {...image} alt={image.alt} sizes="(min-width: 768px) 46vw, 94vw" loading="lazy" decoding="async" />
       </div>
     )
   }
@@ -63,27 +63,14 @@ function Info({ project }: { project: SideProject }) {
   )
 }
 
-/** Proyectos secundarios: imagen arriba si hay captura; si no, texto y estructura. */
+/** Proyectos secundarios: arriba la captura (o la estructura del código) y debajo el texto. */
 export function SideProjects() {
   return (
     <Reveal className={styles.list}>
       {projects.map((project) => (
-        <article
-          key={project.id}
-          className={`${styles.project} ${project.image ? '' : styles.text}`}
-          aria-labelledby={`${project.id}-title`}
-        >
-          {project.image ? (
-            <>
-              <Media project={project} />
-              <Info project={project} />
-            </>
-          ) : (
-            <>
-              <Info project={project} />
-              <Media project={project} />
-            </>
-          )}
+        <article key={project.id} className={styles.project} aria-labelledby={`${project.id}-title`}>
+          <Media project={project} />
+          <Info project={project} />
         </article>
       ))}
     </Reveal>

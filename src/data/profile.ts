@@ -11,7 +11,6 @@ export const profile = {
   siteUrl: 'https://portafoliosalejandro.github.io/',
   /** Código de este sitio. */
   siteRepo: 'https://github.com/PortafoliosAlejandro/PortafoliosAlejandro.github.io',
-  quote: 'El mejor código que puedo escribir hoy es mejor que el que escribí ayer.',
 } as const
 
 /** Crea un enlace `mailto:` con asunto prellenado. */

@@ -303,36 +303,6 @@ export const orderFlow: { title: string; text: string; where: 'web' | 'both' | '
 /** Otros proyectos. */
 export const projects: SideProject[] = [
   {
-    id: 'feliz-navidad',
-    title: 'Feliz Navidad',
-    tagline: 'Una Nochebuena interactiva en 3D que corre en el navegador.',
-    description:
-      'Una escena de Three.js con 27 pantallas que se recorren con flechas, teclado o el dedo. El árbol y la música se generan con código, y si el equipo es lento la escena baja sola la resolución.',
-    tech: ['react', 'three', 'gsap', 'vite'],
-    demo: 'https://pulposky.github.io/feliz-navidad/',
-    repo: 'https://github.com/pulposky/feliz-navidad',
-    repoLabel: 'Ver código',
-    image: {
-      ...image('otros/feliz-navidad', 1280, 750),
-      alt: 'Árbol de Navidad 3D encendido, con regalos, un tren y el letrero Feliz Navidad',
-    },
-  },
-  {
-    id: 'arcade2d',
-    title: 'Arcade2D',
-    tagline: 'Dos juegos 2D para practicar lógica y física.',
-    description:
-      'Un juego de plataformas con jefes, potenciadores y dificultad creciente, y un blackjack con apuestas donde el crupier juega solo.',
-    tech: ['python', 'pygame'],
-    repo: 'https://github.com/pulposky/Arcade2D',
-    repoLabel: 'Ver código',
-    image: {
-      ...image('otros/arcade2d', 800, 600),
-      alt: 'Juego de plataformas con monedas, enemigos y marcador de puntaje',
-    },
-    contain: true,
-  },
-  {
     id: 'apirest',
     title: 'Apirest',
     tagline: 'Gestión de productos y usuarios con control de roles.',
@@ -348,5 +318,20 @@ export const projects: SideProject[] = [
       { path: 'routes/', note: 'rutas' },
       { path: 'views/', note: 'plantillas EJS' },
     ],
+  },
+  {
+    id: 'arcade2d',
+    title: 'Arcade2D',
+    tagline: 'Dos juegos 2D para practicar lógica y física.',
+    description:
+      'Un juego de plataformas con jefes, potenciadores y dificultad creciente, y un blackjack con apuestas donde el crupier juega solo.',
+    tech: ['python', 'pygame'],
+    repo: 'https://github.com/pulposky/Arcade2D',
+    repoLabel: 'Ver código',
+    image: {
+      ...image('otros/arcade2d', 800, 600),
+      alt: 'Juego de plataformas con monedas, enemigos y marcador de puntaje',
+    },
+    contain: true,
   },
 ]

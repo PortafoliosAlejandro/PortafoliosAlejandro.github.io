@@ -9,25 +9,21 @@
   gap: 48px 64px;
 }
 
-.quote {
-  max-width: 22ch;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.03em;
-  color: var(--color-white);
-  text-wrap: balance;
-}
-
 .signature {
-  margin-top: 20px;
   color: var(--color-muted);
 }
 
-.signature strong {
-  display: block;
-  font-weight: 600;
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--color-white);
+}
+
+.role {
+  margin-top: 12px;
   color: var(--color-text);
 }
 

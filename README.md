@@ -20,7 +20,7 @@ Cada push a `main` publica el sitio con GitHub Actions.
 
 | Quiero cambiar | Archivo |
 | --- | --- |
-| Nombre, enlaces, "Sobre mí", terminal y frase del pie | `src/data/profile.ts` |
+| Nombre, enlaces, "Sobre mí" y terminal | `src/data/profile.ts` |
 | Proyectos, capturas y fichas técnicas | `src/data/projects.ts` |
 | Tecnologías y niveles | `src/data/skills.ts` (los proyectos donde se usan salen solos) |
 | Experiencia y formación | `src/data/experience.ts` |
