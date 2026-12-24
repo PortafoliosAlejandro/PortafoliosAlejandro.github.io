@@ -21,15 +21,12 @@ export function Hero() {
 
         <h1 id="hero-title" className={styles.name}>
           <span>{firstName} </span>
-          <span>
-            {lastName}
-            <i className={styles.cursor} aria-hidden="true" />
-          </span>
+          <span>{lastName}</span>
         </h1>
+        <p className={styles.role}>{profile.role}</p>
 
         <div className={styles.grid}>
           <div className={styles.content}>
-            <p className={styles.role}>{profile.role}</p>
             <p className={styles.lead}>
               Construí una tienda en línea y un punto de venta de escritorio que comparten inventario.
               Hago la base de datos, el servidor y la interfaz.
