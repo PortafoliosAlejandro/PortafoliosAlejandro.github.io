@@ -1,31 +1,27 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
-import { Download, Menu, X } from 'lucide-react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
+import { Download, Mail, Menu, X } from 'lucide-react'
 import { Button } from '../atoms/Button'
 import { NavLink } from '../molecules/NavLink'
-import { cvFileName, cvUrl, navItems } from '../../data/profile'
+import { cvFileName, cvUrl, mailto, navItems, sectionHref } from '../../data/profile'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { useScrollPosition } from '../../hooks/useScrollPosition'
+import { useScrolled } from '../../hooks/useScrolled'
 import styles from './Navbar.module.css'
 
-const sectionIds = navItems.map((item) => item.id)
+const HOME = 'inicio'
+const sectionIds = [HOME, ...navItems.map((item) => item.id)]
 
-/**
- * Las anclas incluyen la raíz (`/#seccion`) para que también funcionen desde
- * otras rutas, como la página 404.
- */
-const sectionHref = (id: string) => `${import.meta.env.BASE_URL}#${id}`
-
-function CvButton({ block = false }: { block?: boolean }) {
+function CvButton({ size = 'sm', className }: { size?: 'sm' | 'lg'; className?: string }) {
   return (
     <Button
       href={cvUrl ?? undefined}
       download={cvUrl ? cvFileName : undefined}
       disabled={!cvUrl}
       icon={Download}
-      size="sm"
-      className={block ? styles.cvBlock : undefined}
+      size={size}
+      className={className}
     >
       Descargar CV
     </Button>
@@ -34,16 +30,22 @@ function CvButton({ block = false }: { block?: boolean }) {
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
-  const { scrolled } = useScrollPosition(24)
+  const scrolled = useScrolled(24)
   const activeId = useActiveSection(sectionIds)
   const reduced = useReducedMotion()
+  const path = activeId && activeId !== HOME ? activeId : 'alejandro'
 
-  // Mientras el menú móvil está abierto: bloquea el scroll, cierra con Escape
-  // y se cierra solo si la ventana pasa a tamaño escritorio.
+  // Mientras el menú móvil está abierto: bloquea el scroll, deja el resto de la
+  // página fuera del teclado, cierra con Escape y también si la ventana pasa a
+  // tamaño escritorio.
   useEffect(() => {
     if (!open) return
+    const background = document.querySelectorAll<HTMLElement>('main, footer')
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    background.forEach((element) => {
+      element.inert = true
+    })
 
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
@@ -57,6 +59,9 @@ export function Navbar() {
     desktop.addEventListener('change', handleResize)
     return () => {
       document.body.style.overflow = previous
+      background.forEach((element) => {
+        element.inert = false
+      })
       window.removeEventListener('keydown', handleKey)
       desktop.removeEventListener('change', handleResize)
     }
@@ -69,10 +74,13 @@ export function Navbar() {
       className={[styles.header, (scrolled || open) && styles.scrolled].filter(Boolean).join(' ')}
     >
       <nav className={`container ${styles.nav}`} aria-label="Navegación principal">
-        <a href={sectionHref('inicio')} className={styles.logo} onClick={close} aria-label="Ir al inicio">
-          <span className={styles.logoMark}>A</span>
-          <span className={styles.logoText}>
-            alejandro<span className={styles.logoDot}>.dev</span>
+        <a href={sectionHref(HOME)} className={styles.logo} onClick={close}>
+          <span className="visually-hidden">Ir al inicio</span>
+          <span className={styles.logoMark} aria-hidden="true">
+            A
+          </span>
+          <span className={styles.path} aria-hidden="true">
+            ~/<span>{path}</span>
           </span>
         </a>
 
@@ -96,19 +104,19 @@ export function Navbar() {
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          {open ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
         </button>
       </nav>
 
       <AnimatePresence>
         {open ? (
-          <motion.div
+          <m.div
             id="mobile-menu"
             className={styles.mobile}
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: reduced ? 0 : 0.22, ease: 'easeOut' }}
           >
             <ul className={styles.mobileLinks}>
               {navItems.map((item) => (
@@ -123,8 +131,13 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
-            <CvButton block />
-          </motion.div>
+            <div className={styles.mobileActions}>
+              <CvButton size="lg" />
+              <Button href={mailto()} variant="outline" icon={Mail} size="lg">
+                Escribirme
+              </Button>
+            </div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </header>

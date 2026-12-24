@@ -5,7 +5,7 @@ type ButtonProps = {
   children: ReactNode
   /** Si se indica, se renderiza como enlace `<a>`. */
   href?: string
-  variant?: 'primary' | 'outline' | 'ghost'
+  variant?: 'primary' | 'outline'
   size?: 'lg' | 'md' | 'sm'
   /** Fuerza el estado deshabilitado (por ejemplo, si falta el CV). */
   disabled?: boolean

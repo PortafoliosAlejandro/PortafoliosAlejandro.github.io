@@ -19,6 +19,7 @@ type LightboxProps = {
  */
 export function Lightbox({ shots, index, onClose, onChange, label }: LightboxProps) {
   const ref = useRef<HTMLDialogElement>(null)
+  const viewport = useRef<HTMLDivElement>(null)
   const open = index !== null
 
   useEffect(() => {
@@ -48,10 +49,15 @@ export function Lightbox({ shots, index, onClose, onChange, label }: LightboxPro
     if (event.key === 'ArrowLeft') go(-1)
   }
 
-  // Clic fuera de la imagen (sobre el fondo del diálogo) cierra el visor.
-  const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
+  // Clic fuera de la imagen (sobre el fondo) cierra el visor.
+  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) onClose()
   }
+
+  // Cada captura empieza desde su esquina superior izquierda.
+  useEffect(() => {
+    viewport.current?.scrollTo({ left: 0, top: 0, behavior: 'instant' })
+  }, [index])
 
   const shot = index !== null ? shots[index] : null
 
@@ -62,35 +68,40 @@ export function Lightbox({ shots, index, onClose, onChange, label }: LightboxPro
       aria-label={label}
       onClose={onClose}
       onKeyDown={handleKeyDown}
-      onClick={handleClick}
     >
       {shot ? (
-        <figure className={styles.figure}>
-          <img
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            className={shot.device === 'mobile' ? styles.mobile : styles.image}
-          />
-          <figcaption className={styles.caption}>
-            <span>{shot.caption}</span>
-            <span className={styles.count}>
-              {(index ?? 0) + 1} / {shots.length}
-            </span>
-          </figcaption>
-        </figure>
+        <>
+          <button type="button" className={`${styles.control} ${styles.close}`} onClick={onClose} aria-label="Cerrar">
+            <X size={22} aria-hidden="true" />
+          </button>
+          <div ref={viewport} className={styles.viewport} onClick={handleClick}>
+            <img
+              key={shot.src}
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              className={shot.height > shot.width ? styles.tall : styles.image}
+            />
+          </div>
+          <div className={styles.footer}>
+            <p className={styles.caption} aria-live="polite">
+              <strong>
+                {shot.label} ({(index ?? 0) + 1} de {shots.length})
+              </strong>
+              {shot.detail}
+            </p>
+            <div className={styles.controls}>
+              <button type="button" className={styles.control} onClick={() => go(-1)} aria-label="Captura anterior">
+                <ChevronLeft size={24} aria-hidden="true" />
+              </button>
+              <button type="button" className={styles.control} onClick={() => go(1)} aria-label="Captura siguiente">
+                <ChevronRight size={24} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </>
       ) : null}
-
-      <button type="button" className={`${styles.control} ${styles.close}`} onClick={onClose} aria-label="Cerrar">
-        <X size={22} aria-hidden="true" />
-      </button>
-      <button type="button" className={`${styles.control} ${styles.prev}`} onClick={() => go(-1)} aria-label="Captura anterior">
-        <ChevronLeft size={24} aria-hidden="true" />
-      </button>
-      <button type="button" className={`${styles.control} ${styles.next}`} onClick={() => go(1)} aria-label="Captura siguiente">
-        <ChevronRight size={24} aria-hidden="true" />
-      </button>
     </dialog>
   )
 }

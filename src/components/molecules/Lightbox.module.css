@@ -4,7 +4,7 @@
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 64px 16px 24px;
+  padding: 0;
   border: none;
   background-color: transparent;
   color: var(--color-white);
@@ -12,96 +12,126 @@
 
 .dialog[open] {
   display: grid;
-  place-items: center;
+  grid-template-rows: 1fr auto;
+  animation: appear 220ms var(--ease);
 }
 
 .dialog::backdrop {
-  background-color: rgba(3, 5, 10, 0.92);
-  backdrop-filter: blur(6px);
+  background-color: rgba(3, 5, 10, 0.95);
 }
 
-.figure {
-  display: flex;
-  flex-direction: column;
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * En el celular la captura de escritorio se muestra a un tamaño legible y se
+ * recorre con el dedo; en pantallas grandes se ajusta al espacio disponible.
+ */
+.viewport {
+  display: grid;
   align-items: center;
-  gap: 14px;
-  max-width: min(1200px, 100%);
-  max-height: 100%;
-  pointer-events: none;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
-.image,
-.mobile {
+.image {
+  width: max(100vw, 780px);
+  max-width: none;
+}
+
+.tall {
   width: auto;
-  height: auto;
   max-width: 100%;
-  max-height: calc(100dvh - 150px);
-  border-radius: 12px;
-  border: 1px solid var(--color-border-strong);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-  pointer-events: auto;
+  height: auto;
+  max-height: 100%;
+  margin-inline: auto;
 }
 
-.mobile {
-  border-radius: 28px;
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px var(--gutter) calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg);
 }
 
 .caption {
-  display: flex;
-  gap: 16px;
-  font-size: 0.95rem;
-  pointer-events: auto;
-}
-
-.count {
-  font-family: var(--font-mono);
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
   color: var(--color-muted);
 }
 
+.caption strong {
+  display: block;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
 .control {
-  position: fixed;
   display: grid;
   place-items: center;
   width: 46px;
   height: 46px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--color-border-strong);
-  color: var(--color-white);
+  background-color: var(--color-surface-2);
   transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .control:hover {
-  background-color: rgba(34, 211, 238, 0.15);
-  border-color: var(--color-cyan);
+  border-color: var(--color-muted);
+}
+
+.control:active {
+  transform: scale(0.94);
 }
 
 .close {
+  position: fixed;
   top: 14px;
   right: 14px;
+  z-index: 1;
 }
 
-.prev,
-.next {
-  top: 50%;
-  transform: translateY(-50%);
-}
+@media (min-width: 900px) {
+  .viewport {
+    padding: 28px 84px 20px;
+    overflow: hidden;
+  }
 
-.prev {
-  left: 12px;
-}
+  .image,
+  .tall {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 140px);
+    margin-inline: auto;
+    border-radius: var(--radius-window);
+    border: 1px solid var(--color-border-strong);
+  }
 
-.next {
-  right: 12px;
-}
+  .footer {
+    justify-content: center;
+    padding-inline: 84px;
+    border-top: none;
+    background: none;
+  }
 
-@media (max-width: 640px) {
-  .prev,
-  .next {
-    top: auto;
-    bottom: 16px;
-    transform: none;
+  .caption {
+    font-size: 1rem;
   }
 }

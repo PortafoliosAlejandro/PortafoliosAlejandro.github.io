@@ -9,6 +9,8 @@ type TypingOptions = {
   startDelay?: number
   /** Si es `false`, muestra todas las líneas de inmediato (reduced motion). */
   enabled?: boolean
+  /** Espera a que sea `true` para empezar (por ejemplo, al entrar en pantalla). */
+  start?: boolean
 }
 
 type TypingState = {
@@ -27,10 +29,11 @@ type TypingState = {
 export function useTyping(
   lines: string[],
   {
-    typeSpeed = 38,
-    lineDelay = 620,
-    startDelay = 500,
+    typeSpeed = 22,
+    lineDelay = 260,
+    startDelay = 300,
     enabled = true,
+    start = true,
   }: TypingOptions = {},
 ): TypingState {
   const [state, setState] = useState<{ completed: string[]; partial: string }>({
@@ -39,7 +42,7 @@ export function useTyping(
   })
 
   useEffect(() => {
-    if (!enabled) return
+    if (!enabled || !start) return
 
     let timeoutId: number
     let cancelled = false
@@ -78,7 +81,7 @@ export function useTyping(
       cancelled = true
       window.clearTimeout(timeoutId)
     }
-  }, [enabled, lines, typeSpeed, lineDelay, startDelay])
+  }, [enabled, start, lines, typeSpeed, lineDelay, startDelay])
 
   if (!enabled) {
     return { completed: lines, partial: '', done: true }

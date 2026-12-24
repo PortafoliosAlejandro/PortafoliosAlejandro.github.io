@@ -1,22 +1,26 @@
 .wrapper {
   display: flex;
   align-items: center;
-  min-height: 100svh;
+  min-height: 82svh;
   padding-top: var(--nav-height);
 }
 
 .code {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 18vw, 9rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+
+.code span {
+  color: var(--color-cyan);
+}
+
+.title {
+  margin-top: 18px;
 }
 
 .text {
-  margin-top: 12px;
+  margin-top: 18px;
   max-width: 52ch;
 }
 

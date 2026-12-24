@@ -18,7 +18,7 @@ export function NavLink({ href, label, active, onClick, className }: NavLinkProp
       href={href}
       className={classes}
       onClick={onClick}
-      aria-current={active ? 'true' : undefined}
+      aria-current={active ? 'location' : undefined}
     >
       {label}
     </a>

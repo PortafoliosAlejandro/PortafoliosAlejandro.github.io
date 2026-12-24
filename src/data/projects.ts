@@ -1,28 +1,23 @@
-import catalogo from '../assets/marketplace/catalogo.webp'
-import inicio from '../assets/marketplace/inicio.webp'
-import movil from '../assets/marketplace/movil.webp'
-import panelProductos from '../assets/marketplace/panel-productos.webp'
-import panel from '../assets/marketplace/panel.webp'
-import pedidosCliente from '../assets/marketplace/pedidos-cliente.webp'
-import producto from '../assets/marketplace/producto.webp'
-import posCierre from '../assets/pos/cierre-caja.webp'
-import posCobrar from '../assets/pos/cobrar.webp'
-import posFacturas from '../assets/pos/facturas.webp'
-import posInventario from '../assets/pos/inventario.webp'
-import posPanel from '../assets/pos/panel-admin.webp'
-import posVender from '../assets/pos/vender.webp'
 import type { TechId } from './tech'
 
-/** Captura de pantalla de un proyecto. */
+/** Captura de pantalla real de un proyecto. */
 export type Shot = {
   src: string
-  alt: string
-  caption: string
+  /** Versiones por ancho para que el celular no descargue la imagen grande. */
+  srcSet?: string
   width: number
   height: number
-  /** `mobile` para capturas verticales de celular. */
-  device?: 'desktop' | 'mobile'
+  /** Nombre corto: se usa como pestaña de la galería. */
+  label: string
+  /** Qué se está viendo, en una frase. */
+  detail: string
+  alt: string
+  /** Tecla que abre esa pantalla en la aplicación. */
+  shortcut?: string
 }
+
+/** Bloque de la ficha técnica de un proyecto principal. */
+export type Spec = { title: string; items: string[] }
 
 export type Project = {
   id: string
@@ -30,106 +25,328 @@ export type Project = {
   /** Frase corta que resume el valor del proyecto. */
   tagline: string
   description: string
-  /** Lista de funciones destacadas. */
-  highlights?: string[]
   tech: TechId[]
   /** URL del repositorio en GitHub. */
   repo?: string
-  /** Texto del enlace al repositorio. */
+  /** Texto del enlace al repositorio: di lo que la persona va a encontrar. */
   repoLabel?: string
   /** URL de la demo en vivo (opcional). */
   demo?: string
-  /** Etiqueta superior: producto comercial, código abierto, etc. */
-  badge: string
-  gallery?: Shot[]
 }
 
-const desktop = { width: 1366, height: 800, device: 'desktop' } as const
-const ventana = { width: 1366, height: 718, device: 'desktop' } as const
+/** Proyecto principal: galería de capturas y ficha técnica. */
+export type FeaturedProject = Project & {
+  /** `web` se dibuja como navegador y `desktop` como ventana de Windows. */
+  platform: 'web' | 'desktop'
+  /** Qué tipo de proyecto es y cómo se puede ver el código. */
+  status: string
+  windowTitle: string
+  gallery: Shot[]
+  /** Capturas verticales de celular. */
+  phones?: Shot[]
+  specs: Spec[]
+  /** Botón para pedir una demo por correo. */
+  contact: { label: string; subject: string }
+}
+
+/** Proyecto secundario: una sola imagen, o la estructura del código si no hay capturas. */
+export type SideProject = Project & {
+  image?: { src: string; srcSet?: string; width: number; height: number; alt: string }
+  /** Muestra la imagen completa en lugar de recortarla al marco. */
+  contain?: boolean
+  /** Árbol de carpetas documentado en el repositorio. */
+  structure?: { path: string; note: string }[]
+}
+
+// Todas las imágenes de `src/assets`, indexadas por ruta.
+const files = import.meta.glob<string>('../assets/{marketplace,pos,otros}/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
+/** Arma `src` y `srcSet` a partir de `nombre.webp` y, si existe, `nombre-800.webp`. */
+function image(path: string, width: number, height: number) {
+  const src = files[`../assets/${path}.webp`]
+  const small = files[`../assets/${path}-800.webp`]
+  return { src, width, height, srcSet: small ? `${small} 800w, ${src} ${width}w` : undefined }
+}
+
+const web = (name: string) => image(`marketplace/${name}`, 1366, 800)
+const phone = (name: string) => image(`marketplace/${name}`, 390, 844)
+const pos = (name: string) => image(`pos/${name}`, 1600, 841)
+
+/** Imágenes del encabezado: la tienda y el cobro en la caja. */
+export const heroShots = {
+  web: { ...web('inicio'), alt: 'Portada de TecnoMarket, la tienda demo del Marketplace' },
+  desktop: {
+    ...image('pos/cobrar-detalle', 926, 720),
+    srcSet: `${files['../assets/pos/cobrar-detalle-480.webp']} 480w, ${files['../assets/pos/cobrar-detalle.webp']} 926w`,
+    alt: 'Cobro en efectivo en el Sistema POS, con el cambio calculado',
+  },
+}
 
 /** Producto principal: tienda en línea con panel de administración. */
-export const marketplace: Project = {
+export const marketplace: FeaturedProject = {
   id: 'marketplace',
   title: 'Marketplace',
-  tagline: 'Tienda en línea con pedidos, pagos en tienda y panel de administración.',
+  tagline: 'Tienda en línea con pedidos, domicilios y panel de administración.',
   description:
-    'Tus clientes exploran el catálogo, hacen su pedido en segundos y pagan en efectivo, transferencia, Nequi, Daviplata o datáfono. El negocio administra productos, ofertas, pedidos, clientes e inventario desde un panel con estadísticas. Demo: "TecnoMarket", tienda de tecnología con 2.000 productos.',
-  highlights: [
-    'Catálogo con búsqueda, filtros, ofertas y paginación',
-    'Pedidos con número, seguimiento por pasos y comprobante PDF',
-    'Cupones, envío a domicilio y presentaciones por producto',
-    'Panel con ventas por día, más vendidos y visitas',
-    'Roles: administrador, empleados con permisos y clientes',
-    'Comparte inventario con el Sistema POS de la tienda',
-  ],
-  tech: ['node', 'express', 'ejs', 'mysql', 'javascript'],
+    'El cliente encuentra el producto, hace el pedido y paga en efectivo, transferencia, Nequi, Daviplata o datáfono. El negocio administra catálogo, ofertas, pedidos e inventario desde un solo panel. Las capturas son de TecnoMarket, la tienda demo con 2.000 productos.',
+  platform: 'web',
+  status: 'Producto propio. El repositorio es una presentación; el código es privado.',
+  windowTitle: 'TecnoMarket, tienda demo',
+  tech: ['node', 'express', 'ejs', 'mysql', 'javascript', 'leaflet'],
   repo: 'https://github.com/pulposky/Marketplace-demo',
-  repoLabel: 'Ver presentación',
-  badge: 'Producto comercial',
+  repoLabel: 'Ver en GitHub',
+  contact: { label: 'Solicitar demo', subject: 'Quiero una demo del Marketplace' },
   gallery: [
-    { src: inicio, alt: 'Página de inicio de la tienda demo TecnoMarket', caption: 'Inicio de la tienda', ...desktop },
-    { src: catalogo, alt: 'Catálogo con filtros por categoría, precio y ofertas', caption: 'Catálogo con filtros', ...desktop },
-    { src: producto, alt: 'Detalle de producto con presentaciones y precio', caption: 'Detalle del producto', ...desktop },
-    { src: pedidosCliente, alt: 'Seguimiento de pedidos del cliente por pasos', caption: 'Mis pedidos (cliente)', ...desktop },
-    { src: panel, alt: 'Panel de administración con estadísticas de ventas', caption: 'Panel con estadísticas', ...desktop },
-    { src: panelProductos, alt: 'Gestión de productos e inventario en el panel', caption: 'Productos e inventario', ...desktop },
-    { src: movil, alt: 'La tienda vista en un celular', caption: 'En el celular', width: 390, height: 844, device: 'mobile' },
+    {
+      ...web('inicio'),
+      label: 'Portada',
+      detail: 'El negocio la arma por bloques desde el panel, con su logo y sus colores.',
+      alt: 'Página de inicio de la tienda demo TecnoMarket, con categorías',
+    },
+    {
+      ...web('catalogo'),
+      label: 'Catálogo',
+      detail: 'Filtros por categoría, precio, ofertas y disponibilidad, con paginación.',
+      alt: 'Catálogo de monitores con la lista de categorías a la izquierda',
+    },
+    {
+      ...web('producto'),
+      label: 'Producto',
+      detail: 'Se vende por unidad, par o caja, y el subtotal se calcula al elegir.',
+      alt: 'Detalle de un monitor con presentaciones, cantidad y precio',
+    },
+    {
+      ...web('comparador'),
+      label: 'Comparador',
+      detail: 'Hasta cuatro productos lado a lado, con la opción de ver solo lo que cambia.',
+      alt: 'Tres computadores comparados en una tabla de características',
+    },
+    {
+      ...web('pedidos-cliente'),
+      label: 'Mis pedidos',
+      detail: 'Seguimiento por pasos, comprobante en PDF y volver a pedir en un clic.',
+      alt: 'Pedido en curso con sus pasos y el historial del cliente',
+    },
+    {
+      ...web('panel'),
+      label: 'Estadísticas',
+      detail: 'Ventas por día, pedidos por confirmar y productos agotados al entrar.',
+      alt: 'Panel de administración con ventas por día y estado de los pedidos',
+    },
+    {
+      ...web('panel-productos'),
+      label: 'Inventario',
+      detail: 'Existencias, precio y visibilidad de cada producto sin salir de la lista.',
+      alt: 'Gestión de productos con existencias editables en el panel',
+    },
+    {
+      ...web('cotizacion'),
+      label: 'Cotizaciones',
+      detail: 'La empresa la pide desde el carrito; el negocio ajusta precios y la convierte en pedido.',
+      alt: 'Cotización para una empresa con cantidades y precios especiales',
+    },
+    {
+      ...web('mapa-entregas'),
+      label: 'Entregas',
+      detail: 'Los domicilios del día en el mapa, ordenados y listos para abrir en Google Maps.',
+      alt: 'Mapa con tres paradas numeradas y la lista de domicilios',
+    },
+  ],
+  phones: [
+    {
+      ...phone('movil'),
+      label: 'Tienda en el celular',
+      detail: 'La misma tienda, adaptada a la pantalla del cliente.',
+      alt: 'Portada de la tienda vista en un celular',
+    },
+    {
+      ...phone('domiciliario'),
+      label: 'Cuenta del domiciliario',
+      detail: 'Ve sus entregas, la ruta y cuánto cobrar en cada puerta.',
+      alt: 'Entregas del domiciliario con mapa y direcciones en un celular',
+    },
+  ],
+  specs: [
+    {
+      title: 'Para el cliente',
+      items: [
+        'Buscador con sugerencias, filtros y comparador',
+        'Pedido con número, seguimiento y comprobante en PDF',
+        'Cupones, domicilio por zonas y presentaciones por producto',
+      ],
+    },
+    {
+      title: 'Para el negocio',
+      items: [
+        'Panel con ventas por día, más vendidos y visitas',
+        'Cotizaciones para empresas que pasan a pedido',
+        'Ruta de entregas y cuenta para el domiciliario',
+      ],
+    },
+    {
+      title: 'Por dentro',
+      items: [
+        'Node.js y Express con arquitectura MVC y vistas EJS',
+        'El stock se descuenta al confirmar el pago y se libera si el pedido se cancela',
+        'Sesiones con roles, permisos por sección y protección CSRF',
+        'Inventario y clientes compartidos con el Sistema POS',
+      ],
+    },
   ],
 }
 
-/** Segundo producto: punto de venta de escritorio integrado con el Marketplace. */
-export const sistemaPos: Project = {
+/** Segundo producto: punto de venta de escritorio conectado con el Marketplace. */
+export const sistemaPos: FeaturedProject = {
   id: 'sistema-pos',
   title: 'Sistema POS',
-  tagline: 'Punto de venta, compras, remisiones e inventario en tiempo real.',
+  tagline: 'Punto de venta de escritorio para cobrar rápido y cuadrar la caja.',
   description:
-    'Aplicación de escritorio para la caja diaria: rápida, con atajos de teclado, multiusuario y con documentos listos para imprimir. Comparte la base de datos con el Marketplace, así que inventario y clientes se mantienen sincronizados entre el mostrador y la web.',
-  highlights: [
-    'Caja ultrarrápida con atajos F1–F12',
-    'Caja por turno con cierre que cuadra y se exporta a Excel',
-    'Cobro en efectivo, transferencia, Nequi, tarjeta, mixto o crédito',
-    'Permisos por cajero con clave de administrador y bitácora',
-    'Facturas y remisiones en PDF de 58 mm y ticket térmico',
-    'Entrega de apartados hechos en el Marketplace',
-    'Reportes de inventario en Excel',
-    'Empaquetado como un único .exe',
-  ],
+    'Aplicación para el mostrador: se vende con el teclado o el lector de código de barras, cada cajero abre y cierra su turno, y las compras, remisiones e inventario quedan en el mismo programa. Las capturas son de Herrajes Don Tomás, la tienda demo.',
+  platform: 'desktop',
+  status: 'Producto propio. El repositorio es una presentación; el código es privado.',
+  windowTitle: 'Herrajes Don Tomás, punto de venta',
   tech: ['python', 'flet', 'mysql', 'pyinstaller'],
   repo: 'https://github.com/pulposky/Sistema_POS-demo',
-  repoLabel: 'Ver presentación',
-  badge: 'Producto comercial',
+  repoLabel: 'Ver en GitHub',
+  contact: { label: 'Solicitar demo', subject: 'Quiero el Sistema POS para mi negocio' },
   gallery: [
-    { src: posVender, alt: 'Pantalla de venta con productos en el carrito y total a cobrar', caption: 'Vender', ...ventana },
-    { src: posCobrar, alt: 'Cobro en efectivo con el cambio calculado', caption: 'Cobro con cambio (F2)', ...ventana },
-    { src: posCierre, alt: 'Cierre de caja por turno que cuadra', caption: 'Cierre de caja', ...ventana },
-    { src: posFacturas, alt: 'Lista de facturas con filtros y exportación a Excel', caption: 'Facturas con filtros', ...ventana },
-    { src: posInventario, alt: 'Inventario con stock, entradas, compras y ventas', caption: 'Inventario', ...ventana },
-    { src: posPanel, alt: 'Panel del administrador con ventas del día y stock bajo', caption: 'Panel del administrador', ...ventana },
+    {
+      ...pos('vender'),
+      label: 'Vender',
+      detail: 'Carrito, cliente y total en una sola pantalla, con ventas en espera.',
+      alt: 'Pantalla de venta con cuatro productos y el total a cobrar',
+    },
+    {
+      ...pos('buscar-producto'),
+      label: 'Buscar producto',
+      shortcut: 'F3',
+      detail: 'Resultados con precio y existencias mientras se escribe.',
+      alt: 'Búsqueda de bisagras con precio y existencias',
+    },
+    {
+      ...pos('cobrar'),
+      label: 'Cobrar',
+      shortcut: 'F2',
+      detail: 'Efectivo con cambio calculado, transferencia, Nequi, tarjeta, mixto o crédito.',
+      alt: 'Cobro en efectivo con el cambio calculado',
+    },
+    {
+      ...pos('cierre-caja'),
+      label: 'Cierre de caja',
+      detail: 'Compara lo esperado con lo contado, dice si cuadra y exporta a Excel.',
+      alt: 'Cierre de caja de un turno que cuadra',
+    },
+    {
+      ...pos('facturas'),
+      label: 'Facturas',
+      detail: 'Búsqueda por número, cliente, cajero, fecha o producto.',
+      alt: 'Lista de facturas con filtros y exportación a Excel',
+    },
+    {
+      ...pos('inventario'),
+      label: 'Inventario',
+      detail: 'Existencias con entradas, compras, ventas y remisiones de cada producto.',
+      alt: 'Inventario con existencias y movimientos por producto',
+    },
+    {
+      ...pos('panel-admin'),
+      label: 'Administrador',
+      detail: 'Ventas del día, últimos siete días, cajas abiertas y productos por agotarse.',
+      alt: 'Panel del administrador con ventas de los últimos siete días',
+    },
+    {
+      ...pos('login'),
+      label: 'Inicio de sesión',
+      detail: 'Cada usuario entra con sus permisos, y el programa lleva la marca del negocio.',
+      alt: 'Inicio de sesión con el nombre de la tienda demo',
+    },
+  ],
+  specs: [
+    {
+      title: 'En la caja',
+      items: [
+        'Venta con atajos F1 a F12 o lector de código de barras',
+        'Caja por turno con cierre que se exporta a Excel',
+        'Entrega de los pedidos hechos en el Marketplace',
+      ],
+    },
+    {
+      title: 'En la administración',
+      items: [
+        'Compras, remisiones, cotizaciones e inventario',
+        'Permisos por cajero con clave de administrador',
+        'Bitácora de quién anuló, editó o autorizó',
+      ],
+    },
+    {
+      title: 'Por dentro',
+      items: [
+        'Python con Flet, multiusuario y con instalador para Windows',
+        'MySQL compartido con el Marketplace, en el computador o en la nube',
+        'Facturas y remisiones en PDF, ticket térmico de 58 mm y reportes en Excel',
+      ],
+    },
   ],
 }
 
-/** Otros proyectos (tarjetas). */
-export const projects: Project[] = [
+/** Recorrido de un pedido entre los dos productos. */
+export const orderFlow: { title: string; text: string; where: 'web' | 'both' | 'desktop' }[] = [
+  { title: 'Pide en la web', text: 'El cliente hace el pedido en el Marketplace.', where: 'web' },
+  { title: 'Queda en la misma base', text: 'Productos, clientes y pedidos viven en un solo MySQL.', where: 'both' },
+  { title: 'Se entrega en la caja', text: 'El cajero lo abre en el Sistema POS y lo entrega.', where: 'desktop' },
+]
+
+/** Otros proyectos. */
+export const projects: SideProject[] = [
+  {
+    id: 'feliz-navidad',
+    title: 'Feliz Navidad',
+    tagline: 'Una Nochebuena interactiva en 3D que corre en el navegador.',
+    description:
+      'Una escena de Three.js con 27 pantallas que se recorren con flechas, teclado o el dedo. El árbol y la música se generan con código, y si el equipo es lento la escena baja sola la resolución.',
+    tech: ['react', 'three', 'gsap', 'vite'],
+    demo: 'https://pulposky.github.io/feliz-navidad/',
+    repo: 'https://github.com/pulposky/feliz-navidad',
+    repoLabel: 'Ver código',
+    image: {
+      ...image('otros/feliz-navidad', 1280, 750),
+      alt: 'Árbol de Navidad 3D encendido, con regalos, un tren y el letrero Feliz Navidad',
+    },
+  },
+  {
+    id: 'arcade2d',
+    title: 'Arcade2D',
+    tagline: 'Dos juegos 2D para practicar lógica y física.',
+    description:
+      'Un juego de plataformas con jefes, potenciadores y dificultad creciente, y un blackjack con apuestas donde el crupier juega solo.',
+    tech: ['python', 'pygame'],
+    repo: 'https://github.com/pulposky/Arcade2D',
+    repoLabel: 'Ver código',
+    image: {
+      ...image('otros/arcade2d', 800, 600),
+      alt: 'Juego de plataformas con monedas, enemigos y marcador de puntaje',
+    },
+    contain: true,
+  },
   {
     id: 'apirest',
     title: 'Apirest',
     tagline: 'Gestión de productos y usuarios con control de roles.',
     description:
-      'Aplicación web con Node.js y vistas EJS: autenticación de usuarios, sistema de roles y CRUD completo de productos y usuarios conectado a MySQL.',
+      'Aplicación web con inicio de sesión, rutas protegidas y CRUD completo sobre MySQL. El administrador gestiona productos y usuarios; el usuario, solo productos.',
     tech: ['node', 'javascript', 'ejs', 'css', 'mysql'],
     repo: 'https://github.com/pulposky/Apirest',
-    repoLabel: 'Ver código',
-    badge: 'Fullstack',
-  },
-  {
-    id: 'arcade2d',
-    title: 'Arcade2D',
-    tagline: 'Colección de juegos 2D hechos con Python.',
-    description:
-      'Espacio para practicar lógica, física y bucles de juego: plataformas, cartas, arcade y puzles, cada uno con su código y recursos.',
-    tech: ['python', 'pygame', 'git'],
-    repo: 'https://github.com/pulposky/Arcade2D',
-    repoLabel: 'Ver código',
-    badge: 'Experimental',
+    repoLabel: 'Ver documentación',
+    structure: [
+      { path: 'controllers/', note: 'lógica de negocio' },
+      { path: 'models/', note: 'acceso a MySQL' },
+      { path: 'middlewares/', note: 'sesiones y roles' },
+      { path: 'routes/', note: 'rutas' },
+      { path: 'views/', note: 'plantillas EJS' },
+    ],
   },
 ]

@@ -1,13 +1,8 @@
 # Assets
 
-Carpeta para recursos que se **importan desde el código** (imágenes, etc.). Vite
-les añade hash en el build.
+Recursos que se importan desde el código. Vite les añade un hash al compilar.
 
-## CV
+- `marketplace/`, `pos/` y `otros/`: capturas reales de los proyectos en WebP. Cada una tiene su versión de 800 px (`nombre-800.webp`) para celulares.
+- `fonts/`: Space Grotesk, Inter y Fira Code recortadas a los caracteres del español, con su licencia OFL.
 
-El CV está actualmente en `public/hoja_de_vida.pdf` y se referencia con una ruta
-raíz (`/hoja_de_vida.pdf`) desde `src/data/profile.ts`.
-
-Si prefieres tenerlo aquí y que Vite lo procese, colócalo en esta carpeta y en
-`src/data/profile.ts` cambia el `export const cvUrl` por un `import`, tal como se
-indica en el comentario de ese archivo.
+La hoja de vida está en `public/hoja_de_vida.pdf` y se enlaza desde `src/data/profile.ts`.

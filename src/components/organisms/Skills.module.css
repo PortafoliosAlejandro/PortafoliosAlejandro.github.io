@@ -1,53 +1,18 @@
 .groups {
   display: grid;
-  gap: 20px;
-}
-
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 24px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.groupHead {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.groupIcon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(167, 139, 250, 0.16));
-  color: var(--color-cyan);
+  gap: 36px 64px;
 }
 
 .groupTitle {
-  font-size: 1.15rem;
-}
-
-.groupCount {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--color-muted);
+  margin-bottom: 12px;
 }
 
 .list {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  border-bottom: 1px solid var(--color-border);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 720px) {
   .groups {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

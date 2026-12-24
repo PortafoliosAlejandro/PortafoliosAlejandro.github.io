@@ -1,49 +1,90 @@
-import { Mail } from 'lucide-react'
-import { GithubIcon } from '../atoms/GithubIcon'
-import { navItems, profile } from '../../data/profile'
+import { cvFileName, cvUrl, mailto, navItems, profile, sectionHref } from '../../data/profile'
+import { marketplace, projects, sistemaPos } from '../../data/projects'
+import { useYear } from '../../hooks/useYear'
 import styles from './Footer.module.css'
 
-// El año se calcula al cargar el módulo (no durante el render).
-const year = new Date().getFullYear()
+const external = { target: '_blank', rel: 'noopener noreferrer' }
+
+const projectLinks = [
+  ...[marketplace, sistemaPos].map(({ id, title }) => ({ id, title, href: sectionHref(id), props: {} })),
+  ...projects.map(({ id, title, demo, repo }) => ({ id, title, href: demo ?? repo, props: external })),
+]
 
 export function Footer() {
+  const year = useYear()
+
   return (
     <footer className={styles.footer}>
-      <div className={`container ${styles.inner}`}>
-        <div className={styles.brand}>
-          <span className={styles.mark} aria-hidden="true">
-            A
-          </span>
+      <div className="container">
+        <div className={styles.top}>
           <div>
-            <p className={styles.name}>{profile.name}</p>
-            <p className={styles.role}>
-              {profile.role} · {profile.location}
+            <p className={styles.quote}>{profile.quote}</p>
+            <p className={styles.signature}>
+              <strong>{profile.name}</strong>
+              {profile.role}, {profile.location}
             </p>
+          </div>
+
+          <div className={styles.columns}>
+            <nav aria-label="Secciones">
+              <h2 className={styles.columnTitle}>Secciones</h2>
+              <ul>
+                {navItems.map((item) => (
+                  <li key={item.id}>
+                    <a href={sectionHref(item.id)}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Proyectos">
+              <h2 className={styles.columnTitle}>Proyectos</h2>
+              <ul>
+                {projectLinks.map((link) => (
+                  <li key={link.id}>
+                    <a href={link.href} {...link.props}>
+                      {link.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h2 className={styles.columnTitle}>Contacto</h2>
+              <ul>
+                <li>
+                  <a href={mailto()}>Correo</a>
+                </li>
+                <li>
+                  <a href={profile.github} {...external}>
+                    GitHub
+                  </a>
+                </li>
+                {cvUrl ? (
+                  <li>
+                    <a href={cvUrl} download={cvFileName}>
+                      Descargar CV
+                    </a>
+                  </li>
+                ) : null}
+              </ul>
+            </div>
           </div>
         </div>
 
-        <nav aria-label="Secciones">
-          <ul className={styles.links}>
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <a href={`${import.meta.env.BASE_URL}#${item.id}`}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className={styles.social}>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <GithubIcon size={20} />
-          </a>
-          <a href={`mailto:${profile.email}`} aria-label="Enviar correo">
-            <Mail size={20} aria-hidden="true" />
-          </a>
+        <div className={styles.bottom}>
+          <p>
+            © {year} {profile.name}
+          </p>
+          <p>
+            Hecho con React, Vite y TypeScript.{' '}
+            <a className="text-link" href={profile.siteRepo} {...external}>
+              Ver el código de este sitio
+            </a>
+          </p>
         </div>
       </div>
-      <p className={`container ${styles.copy}`}>
-        <span className="mono">© {year}</span> {profile.name}. Hecho con React, Vite y TypeScript.
-      </p>
     </footer>
   )
 }

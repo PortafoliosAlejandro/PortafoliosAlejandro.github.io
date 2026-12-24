@@ -2,40 +2,58 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070a12" />
-
-    <title>Alejandro — Desarrollador Web Fullstack</title>
+    <title>Alejandro García | Desarrollador web fullstack</title>
     <meta
       name="description"
-      content="Alejandro, desarrollador web fullstack de Villavicencio, Colombia. Tiendas en línea, sistemas de punto de venta y aplicaciones web con React, Node.js, MySQL y Python."
+      content="Alejandro García, desarrollador web fullstack en Villavicencio, Colombia. Tienda en línea y punto de venta con Node.js, Express, MySQL, React y Python."
     />
-    <meta name="author" content="Alejandro" />
+    <meta name="author" content="Alejandro García" />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#070a12" />
     <link rel="canonical" href="https://portafoliosalejandro.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <!-- Fuentes propias: se precargan las dos que se ven primero -->
+    <link rel="preload" href="/src/assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph / redes sociales -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://portafoliosalejandro.github.io/" />
-    <meta property="og:title" content="Alejandro — Desarrollador Web Fullstack" />
+    <meta property="og:title" content="Alejandro García | Desarrollador web fullstack" />
     <meta
       property="og:description"
-      content="Tiendas en línea, sistemas de punto de venta y aplicaciones web a medida. React, Node.js, MySQL y Python."
+      content="Una tienda en línea y un punto de venta que comparten el mismo inventario. Node.js, Express, MySQL, React y Python."
     />
     <meta property="og:image" content="https://portafoliosalejandro.github.io/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Alejandro García, desarrollador web fullstack, junto a capturas de sus dos productos" />
     <meta property="og:locale" content="es_CO" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Tipografía -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "inLanguage": "es",
+        "url": "https://portafoliosalejandro.github.io/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Alejandro García",
+          "jobTitle": "Desarrollador web fullstack",
+          "url": "https://portafoliosalejandro.github.io/",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Villavicencio",
+            "addressCountry": "CO"
+          },
+          "sameAs": ["https://github.com/pulposky"],
+          "knowsAbout": ["Node.js", "Express", "MySQL", "React", "JavaScript", "Python", "Flet"]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

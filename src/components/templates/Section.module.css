@@ -1,0 +1,64 @@
+.section {
+  padding-block: var(--space-section);
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+/* Línea superior: marca dónde empieza cada sección. */
+.inner {
+  display: grid;
+  gap: 14px var(--gutter);
+}
+
+.section + .section .inner::before {
+  content: '';
+  grid-column: 1 / -1;
+  height: 1px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  background-color: var(--color-border);
+}
+
+.command {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.command span {
+  color: var(--color-cyan);
+}
+
+.description {
+  margin-top: clamp(14px, 1.6vw, 20px);
+  max-width: 58ch;
+}
+
+.content {
+  margin-top: clamp(30px, 4.6vw, 56px);
+}
+
+.wide {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* En escritorio, el comando vive en el riel izquierdo. */
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+  }
+
+  .command {
+    align-self: start;
+    padding-top: 16px;
+  }
+
+  /* Acompaña la lectura, salvo donde el contenido ocupa también el riel. */
+  .follow {
+    position: sticky;
+    top: calc(var(--nav-height) + 28px);
+  }
+}

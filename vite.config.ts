@@ -6,4 +6,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: '/',
   plugins: [react()],
+  define: { __BUILD_YEAR__: new Date().getFullYear() },
+  // Los .webp del sitio van siempre como archivo, para que se puedan guardar en caché.
+  build: { assetsInlineLimit: 0 },
 })

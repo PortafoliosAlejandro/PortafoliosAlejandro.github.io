@@ -4,15 +4,18 @@ import {
   siExpress,
   siGit,
   siGithub,
+  siGsap,
   siHtml5,
   siJavascript,
   siJsonwebtokens,
   siKnexdotjs,
+  siLeaflet,
   siMysql,
   siNodedotjs,
   siPython,
   siReact,
   siReactrouter,
+  siThreedotjs,
   siTypescript,
   siVite,
 } from 'simple-icons'
@@ -24,6 +27,8 @@ export type Tech = {
   name: string
   /** Logo oficial (Simple Icons). Si falta, se muestra un monograma. */
   logo?: LogoPath
+  /** Recorte del SVG, para logos que en pequeño no se leen completos. */
+  viewBox?: string
   /** Color del logo, ajustado para verse bien sobre fondo oscuro. */
   color: string
   /** Monograma cuando no hay logo oficial. */
@@ -45,8 +50,11 @@ export const tech = {
   node: { name: 'Node.js', logo: siNodedotjs, color: `#${siNodedotjs.hex}` },
   express: { name: 'Express', logo: siExpress, color: '#f5f7fb' },
   ejs: { name: 'EJS', logo: siEjs, color: `#${siEjs.hex}` },
-  mysql: { name: 'MySQL', logo: siMysql, color: '#5d9fd6' },
+  mysql: { name: 'MySQL', logo: siMysql, viewBox: '13.6 2.9 10.2 10.2', color: '#5d9fd6' },
   knex: { name: 'Knex', logo: siKnexdotjs, color: `#${siKnexdotjs.hex}` },
+  leaflet: { name: 'Leaflet', logo: siLeaflet, color: '#5cb85c' },
+  three: { name: 'Three.js', logo: siThreedotjs, color: '#f5f7fb' },
+  gsap: { name: 'GSAP', logo: siGsap, color: `#${siGsap.hex}` },
   jwt: { name: 'JWT', logo: siJsonwebtokens, color: '#f5f7fb' },
   bcrypt: { name: 'Bcrypt', color: '#f59e0b', abbr: 'Bc' },
   python: { name: 'Python', logo: siPython, color: '#4b8bbe' },
@@ -60,21 +68,5 @@ export const tech = {
 
 export type TechId = keyof typeof tech
 
-/** Tecnologías que se muestran en la cinta animada bajo el Hero. */
-export const marqueeTech: TechId[] = [
-  'react',
-  'typescript',
-  'javascript',
-  'node',
-  'express',
-  'mysql',
-  'python',
-  'vite',
-  'html',
-  'css',
-  'git',
-  'github',
-  'knex',
-  'ejs',
-  'jwt',
-]
+/** Tecnologías principales: se muestran en el encabezado. */
+export const mainStack: TechId[] = ['node', 'express', 'mysql', 'react', 'python']

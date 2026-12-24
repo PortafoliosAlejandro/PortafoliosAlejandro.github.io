@@ -1,71 +1,33 @@
 .item {
-  position: relative;
-  padding-left: 44px;
-  padding-bottom: 40px;
-}
-
-.item:last-child {
-  padding-bottom: 0;
-}
-
-/* Línea vertical de la línea de tiempo. */
-.item::before {
-  content: '';
-  position: absolute;
-  left: 15px;
-  top: 34px;
-  bottom: 4px;
-  width: 2px;
-  background: linear-gradient(var(--color-border-strong), transparent);
-}
-
-.item:last-child::before {
-  display: none;
-}
-
-.marker {
-  position: absolute;
-  left: 0;
-  top: 0;
   display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background-color: var(--color-surface-2);
-  border: 1px solid var(--color-border-strong);
-  color: var(--color-cyan);
-}
-
-.formacion {
-  color: var(--color-violet);
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 20px 22px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  gap: 4px 32px;
+  padding-block: clamp(18px, 2vw, 24px);
+  border-top: 1px solid var(--color-border);
 }
 
 .period {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--color-cyan);
-}
-
-.title {
-  font-size: 1.15rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
 }
 
 .place {
-  font-size: 0.9rem;
+  margin-top: 6px;
+  font-weight: 500;
   color: var(--color-text);
 }
 
 .description {
-  margin-top: 4px;
+  margin-top: 10px;
+  max-width: 62ch;
+}
+
+@media (min-width: 640px) {
+  .item {
+    grid-template-columns: 132px 1fr;
+  }
+
+  .period {
+    padding-top: 4px;
+  }
 }

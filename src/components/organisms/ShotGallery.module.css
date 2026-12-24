@@ -1,0 +1,208 @@
+.gallery {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* --- Pestañas: fila deslizable en el celular, lista en escritorio --- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.tab:first-child {
+  margin-left: -12px;
+}
+
+.tab::before {
+  content: '';
+  position: absolute;
+  inset: auto 12px 4px;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.tab:hover,
+.tab[aria-selected='true'] {
+  color: var(--color-white);
+}
+
+.tab[aria-selected='true']::before {
+  transform: scaleX(1);
+}
+
+.tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.key {
+  padding: 2px 6px;
+  border: 1px solid var(--color-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+/* --- Ventana --- */
+.stage {
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  cursor: zoom-in;
+}
+
+.slide img {
+  width: 100%;
+}
+
+.slide:focus-visible {
+  outline-offset: -4px;
+}
+
+.zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background-color: rgba(5, 7, 13, 0.86);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.count {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+@media (max-width: 559px) {
+  /* Solo el icono, para no tapar la captura. */
+  .zoom {
+    right: 8px;
+    bottom: 8px;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+}
+
+@media (hover: hover) {
+  .zoom {
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .slide:hover .zoom,
+  .slide:focus-visible .zoom {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: var(--gutter);
+  }
+
+  .reverse {
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+  }
+
+  .reverse .tabs {
+    order: 2;
+  }
+
+  .tabs {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .tab,
+  .tab:first-child {
+    margin: 0;
+    padding-inline: 16px 4px;
+    border-left: 1px solid var(--color-border);
+    white-space: normal;
+  }
+
+  .tab::before {
+    inset: 0 auto 0 -1px;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .tab[aria-selected='true']::before {
+    transform: scaleY(1);
+  }
+}

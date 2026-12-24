@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 
 /**
  * Observa las secciones indicadas y devuelve el `id` de la que está activa.
- * Se usa para resaltar el enlace correspondiente en la navbar.
+ * Incluye `inicio` en la lista para que, al volver arriba, deje de marcarse
+ * la última sección visitada.
  */
 export function useActiveSection(ids: string[]): string {
   const [activeId, setActiveId] = useState('')

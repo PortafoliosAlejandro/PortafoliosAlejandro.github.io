@@ -1,24 +1,19 @@
-import { createElement } from 'react'
 import type { ReactNode } from 'react'
 import styles from './Title.module.css'
 
-type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4'
-
 type TitleProps = {
   children: ReactNode
-  as?: HeadingTag
-  size?: 'display' | 'xl' | 'lg' | 'md'
+  as?: 'h1' | 'h2' | 'h3' | 'h4'
+  /** `xl` para secciones, `lg` para proyectos principales y `md` para el resto. */
+  size?: 'xl' | 'lg' | 'md'
   className?: string
   id?: string
 }
 
-export function Title({
-  children,
-  as = 'h2',
-  size = 'lg',
-  className,
-  id,
-}: TitleProps) {
-  const classes = [styles.title, styles[size], className].filter(Boolean).join(' ')
-  return createElement(as, { className: classes, id }, children)
+export function Title({ children, as: Tag = 'h2', size = 'xl', className, id }: TitleProps) {
+  return (
+    <Tag className={[styles[size], className].filter(Boolean).join(' ')} id={id}>
+      {children}
+    </Tag>
+  )
 }

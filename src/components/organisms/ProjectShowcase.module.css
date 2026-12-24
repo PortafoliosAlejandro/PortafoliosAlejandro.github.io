@@ -1,0 +1,137 @@
+.showcase {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.web {
+  --accent: var(--color-web);
+}
+
+.desktop {
+  --accent: var(--color-desktop);
+}
+
+.head {
+  display: grid;
+  gap: 24px 64px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.tagline {
+  margin-top: 14px;
+  max-width: 30ch;
+  font-size: var(--text-xl);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.description {
+  max-width: 62ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* En el celular los dos botones caben en una fila del mismo ancho. */
+@media (max-width: 559px) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    width: 100%;
+  }
+
+  .actions > * {
+    padding-inline: 10px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+}
+
+.status {
+  max-width: 62ch;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* --- Ficha técnica --- */
+.details {
+  display: grid;
+  gap: 40px 64px;
+  margin-top: clamp(36px, 5vw, 60px);
+}
+
+/* --- Celulares --- */
+.phones {
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.phone {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+/* El segundo baja un escalón para dar profundidad. */
+.phones > :nth-child(2) {
+  margin-top: 40px;
+}
+
+.phone img {
+  width: 100%;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 20px;
+  box-shadow: var(--shadow-window);
+  transition: transform var(--transition);
+}
+
+.phone:hover img {
+  transform: translateY(-5px);
+}
+
+.phoneText {
+  margin-top: 14px;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.phoneText strong {
+  display: block;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+@media (min-width: 900px) {
+  .head {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+  }
+
+  .facts {
+    padding-top: 10px;
+  }
+
+  .withPhones {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .phones {
+    max-width: none;
+  }
+}

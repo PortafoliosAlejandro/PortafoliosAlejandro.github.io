@@ -1,0 +1,83 @@
+.flow {
+  margin-block: clamp(72px, 9vw, 120px);
+}
+
+.steps {
+  display: grid;
+  gap: 28px;
+}
+
+.step {
+  position: relative;
+  padding-left: 36px;
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--node);
+}
+
+/* La línea va del cian de la web al violeta del escritorio, de nodo a nodo. */
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 25px;
+  bottom: -27px;
+  width: 2px;
+  background: linear-gradient(var(--node), var(--next));
+}
+
+.web {
+  --node: var(--color-web);
+  --next: #60a5fa;
+}
+
+.both {
+  --node: #60a5fa;
+  --next: var(--color-desktop);
+}
+
+.desktop {
+  --node: var(--color-desktop);
+}
+
+.desktop::before {
+  border-radius: 3px;
+}
+
+.text {
+  margin-top: 6px;
+  max-width: 34ch;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .step {
+    padding: 34px 0 0;
+  }
+
+  .step::before {
+    top: 0;
+  }
+
+  .step:not(:last-child)::after {
+    left: 20px;
+    right: -34px;
+    top: 6px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--node), var(--next));
+  }
+}

@@ -3,82 +3,65 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 10px;
+  min-height: 44px;
   border-radius: 999px;
   font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.1;
+  text-align: center;
   border: 1px solid transparent;
-  isolation: isolate;
   transition:
     background-color var(--transition-fast),
-    color var(--transition-fast),
     border-color var(--transition-fast),
-    box-shadow var(--transition),
+    filter var(--transition-fast),
     transform var(--transition-fast);
 }
 
-.button:hover {
-  transform: translateY(-2px);
-}
-
+/* Respuesta al clic o al toque: el botón cede un poco. */
 .button:active {
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
 .lg {
-  padding: 16px 28px;
-  font-size: 1.02rem;
+  min-height: 52px;
+  padding: 12px 26px;
 }
 
 .md {
-  padding: 13px 22px;
-  font-size: 0.96rem;
+  min-height: 48px;
+  padding: 11px 22px;
+  font-size: 1rem;
 }
 
 .sm {
-  padding: 9px 16px;
-  font-size: 0.86rem;
+  padding: 9px 18px;
+  font-size: var(--text-sm);
 }
 
 .primary {
   background-image: var(--gradient-accent);
-  color: #04121a;
-  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.22);
+  color: var(--color-ink);
 }
 
 .primary:hover {
-  box-shadow: 0 12px 34px rgba(96, 165, 250, 0.4);
+  filter: brightness(1.12);
 }
 
 .outline {
-  background-color: rgba(255, 255, 255, 0.03);
   color: var(--color-white);
   border-color: var(--color-border-strong);
-  backdrop-filter: blur(6px);
 }
 
 .outline:hover {
-  border-color: var(--color-cyan);
-  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.08);
-}
-
-.ghost {
-  color: var(--color-white);
-  padding-inline: 6px;
-}
-
-.ghost:hover {
-  color: var(--color-cyan);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-muted);
 }
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
   transform: none;
-  box-shadow: none;
-  background-image: none;
-  background-color: var(--color-surface);
+  filter: none;
+  background: var(--color-surface);
   border-color: var(--color-border);
   color: var(--color-muted);
 }
@@ -86,9 +69,4 @@
 .icon {
   display: inline-grid;
   flex-shrink: 0;
-  transition: transform var(--transition-fast);
-}
-
-.button:hover .icon {
-  transform: translateX(2px);
 }

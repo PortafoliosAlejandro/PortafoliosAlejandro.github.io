@@ -1,28 +1,28 @@
-import { SectionHeading } from '../molecules/SectionHeading'
 import { TimelineItem } from '../molecules/TimelineItem'
-import { timeline } from '../../data/experience'
+import { education, experience } from '../../data/experience'
+import { Section } from '../templates/Section'
 import styles from './Experience.module.css'
+
+const groups = [
+  { title: 'Experiencia', entries: experience },
+  { title: 'Formación', entries: education },
+]
 
 export function Experience() {
   return (
-    <section id="trayectoria" className="section" aria-labelledby="trayectoria-title">
-      <div className="container">
-        <SectionHeading
-          eyebrow="$ git log --oneline"
-          title={
-            <>
-              Trayectoria y <span className="gradient-text">formación</span>
-            </>
-          }
-          titleId="trayectoria-title"
-        />
-
-        <ol className={styles.timeline}>
-          {timeline.map((entry, index) => (
-            <TimelineItem key={entry.id} entry={entry} delay={index * 0.08} />
-          ))}
-        </ol>
+    <Section id="trayectoria" command="git log" title="Trayectoria y formación">
+      <div className={styles.groups}>
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h3 className={styles.groupTitle}>{group.title}</h3>
+            <ol>
+              {group.entries.map((entry) => (
+                <TimelineItem key={entry.id} entry={entry} />
+              ))}
+            </ol>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }

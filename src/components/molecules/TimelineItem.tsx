@@ -1,35 +1,23 @@
-import { Briefcase, GraduationCap } from 'lucide-react'
-import { Icon } from '../atoms/Icon'
 import { Text } from '../atoms/Text'
-import { Reveal } from './Reveal'
+import { Title } from '../atoms/Title'
 import type { TimelineEntry } from '../../data/experience'
 import styles from './TimelineItem.module.css'
 
-type TimelineItemProps = {
-  entry: TimelineEntry
-  /** Retardo de la animación de entrada (segundos). */
-  delay?: number
-}
-
-export function TimelineItem({ entry, delay = 0 }: TimelineItemProps) {
-  const isFormacion = entry.kind === 'formacion'
-
+export function TimelineItem({ entry }: { entry: TimelineEntry }) {
   return (
-    <Reveal as="li" delay={delay} className={styles.item}>
-      <span
-        className={[styles.marker, isFormacion && styles.formacion].filter(Boolean).join(' ')}
-        aria-hidden="true"
-      >
-        <Icon icon={isFormacion ? GraduationCap : Briefcase} size={16} />
-      </span>
-      <div className={styles.content}>
-        <span className={styles.period}>{entry.period}</span>
-        <h3 className={styles.title}>{entry.title}</h3>
-        <span className={styles.place}>{entry.place}</span>
-        <Text size="sm" muted className={styles.description}>
-          {entry.description}
-        </Text>
+    <li className={styles.item}>
+      <p className={styles.period}>{entry.period}</p>
+      <div>
+        <Title as="h4" size="md">
+          {entry.title}
+        </Title>
+        <p className={styles.place}>{entry.place}</p>
+        {entry.description ? (
+          <Text muted className={styles.description}>
+            {entry.description}
+          </Text>
+        ) : null}
       </div>
-    </Reveal>
+    </li>
   )
 }

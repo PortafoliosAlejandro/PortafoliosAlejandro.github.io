@@ -1,53 +1,35 @@
-import { ArrowUpRight } from 'lucide-react'
-import { GithubIcon } from '../atoms/GithubIcon'
-import { ProjectCard } from '../molecules/ProjectCard'
-import { Reveal } from '../molecules/Reveal'
-import { SectionHeading } from '../molecules/SectionHeading'
+import { Title } from '../atoms/Title'
 import { profile } from '../../data/profile'
-import { projects } from '../../data/projects'
-import { MarketplaceShowcase } from './MarketplaceShowcase'
-import { PosShowcase } from './PosShowcase'
+import { marketplace, sistemaPos } from '../../data/projects'
+import { Section } from '../templates/Section'
+import { OrderFlow } from './OrderFlow'
+import { ProjectShowcase } from './ProjectShowcase'
+import { SideProjects } from './SideProjects'
 import styles from './Projects.module.css'
 
 export function Projects() {
   return (
-    <section id="proyectos" className="section" aria-labelledby="proyectos-title">
-      <div className="container">
-        <SectionHeading
-          eyebrow="$ ls proyectos/"
-          title={
-            <>
-              Proyectos <span className="gradient-text">destacados</span>
-            </>
-          }
-          description="Dos productos que trabajan juntos (tienda en línea y punto de venta) y proyectos donde practico y exploro."
-          titleId="proyectos-title"
-        />
+    <Section
+      id="proyectos"
+      command="ls proyectos/"
+      title="Dos productos, un solo inventario"
+      description="Una tienda en línea y un punto de venta que comparten la misma base de datos. Después, los proyectos donde practico y exploro."
+      wide
+    >
+      <ProjectShowcase project={marketplace} />
+      <OrderFlow />
+      <ProjectShowcase project={sistemaPos} reverse />
 
-        <div className={styles.featured}>
-          <MarketplaceShowcase />
-          <PosShowcase />
-        </div>
-
-        <h3 className={styles.subheading}>Más proyectos</h3>
-        <div className={styles.grid}>
-          {projects.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.1} className={styles.item}>
-              <ProjectCard project={project} />
-            </Reveal>
-          ))}
-          <Reveal delay={projects.length * 0.1} className={styles.item}>
-            <a className={styles.more} href={profile.github} target="_blank" rel="noopener noreferrer">
-              <GithubIcon size={34} />
-              <span className={styles.moreTitle}>Todo mi código en GitHub</span>
-              <span className={styles.moreUser}>
-                @{profile.githubUser}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </span>
-            </a>
-          </Reveal>
-        </div>
-      </div>
-    </section>
+      <Title as="h3" size="lg" className={styles.subheading}>
+        Más proyectos
+      </Title>
+      <SideProjects />
+      <p className={styles.more}>
+        El resto está en GitHub:{' '}
+        <a className="text-link" href={profile.github} target="_blank" rel="noopener noreferrer">
+          @{profile.githubUser}
+        </a>
+      </p>
+    </Section>
   )
 }

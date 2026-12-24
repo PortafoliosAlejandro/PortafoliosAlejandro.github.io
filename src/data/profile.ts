@@ -1,84 +1,70 @@
-import { Handshake, ShieldCheck, Users, Zap } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
-
 /** Datos personales y enlaces del perfil. */
 export const profile = {
-  name: 'Alejandro',
-  role: 'Desarrollador Web Fullstack',
+  name: 'Alejandro García',
+  role: 'Desarrollador web fullstack',
   location: 'Villavicencio, Colombia',
+  availability: 'Disponible para empleo y proyectos',
   email: 'alejogarcia0324@gmail.com',
   github: 'https://github.com/pulposky',
   githubUser: 'pulposky',
   /** URL pública del portafolio (canónica). */
   siteUrl: 'https://portafoliosalejandro.github.io/',
+  /** Código de este sitio. */
+  siteRepo: 'https://github.com/PortafoliosAlejandro/PortafoliosAlejandro.github.io',
+  quote: 'El mejor código que puedo escribir hoy es mejor que el que escribí ayer.',
 } as const
 
 /** Crea un enlace `mailto:` con asunto prellenado. */
-export function mailto(subject: string): string {
-  return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}`
+export function mailto(subject?: string): string {
+  return `mailto:${profile.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
 }
 
-/** Enlaces de la barra de navegación (orden de las secciones en la página). */
+/**
+ * Ancla a una sección. Incluye la raíz (`/#seccion`) para que también funcione
+ * desde otras rutas, como la página 404.
+ */
+export function sectionHref(id: string): string {
+  return `${import.meta.env.BASE_URL}#${id}`
+}
+
+/** Enlaces de navegación, en el mismo orden de las secciones en la página. */
 export type NavItem = { id: string; label: string }
 
 export const navItems: NavItem[] = [
-  { id: 'servicios', label: 'Servicios' },
   { id: 'proyectos', label: 'Proyectos' },
-  { id: 'sobre-mi', label: 'Sobre mí' },
   { id: 'tecnologias', label: 'Tecnologías' },
   { id: 'trayectoria', label: 'Trayectoria' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'servicios', label: 'Servicios' },
   { id: 'contacto', label: 'Contacto' },
-]
-
-/** Datos destacados bajo el Hero. */
-export const heroStats: { value: string; label: string }[] = [
-  { value: '2', label: 'productos listos para negocios' },
-  { value: '+2.000', label: 'productos en la tienda demo' },
-  { value: 'Web + PC', label: 'Node.js y Python' },
 ]
 
 /** Párrafos de la sección "Sobre mí". */
 export const aboutParagraphs: string[] = [
-  'Soy desarrollador web de Villavicencio, Colombia, con experiencia construyendo proyectos fullstack con el ecosistema Node.js. Mi camino me ha llevado desde HTML, CSS y JavaScript hasta Node.js + MySQL, y hoy construyo productos completos: una tienda en línea con panel de administración y un punto de venta de escritorio que comparten el mismo inventario.',
-  'Me enfoco en consolidarme como desarrollador fullstack con React + Vite en el frontend y Express 5 + Knex en el backend, y en aplicaciones de escritorio con Flet (Python). Me defino como una persona colaborativa, responsable y honesta, que disfruta trabajar en equipo y aportar soluciones concretas a los problemas.',
+  'Soy desarrollador web en Villavicencio. Empecé con HTML, CSS y JavaScript, seguí con Node.js y MySQL, y hoy construyo productos completos: una tienda en línea con panel de administración y un punto de venta de escritorio que comparten el mismo inventario.',
+  'Me enfoco en consolidarme como desarrollador fullstack con React y Vite en el frontend, y Express 5 y Knex en el backend. También hago aplicaciones de escritorio con Python y Flet.',
 ]
 
-/** Tarjetas de cualidades de la sección "Sobre mí". */
-export type Attribute = { label: string; description: string; icon: LucideIcon }
+/** Cualidades de la sección "Sobre mí". */
+export type Attribute = { label: string; description: string }
 
 export const attributes: Attribute[] = [
-  {
-    label: 'Colaborativo',
-    description: 'Disfruto trabajar en equipo y compartir lo que aprendo.',
-    icon: Users,
-  },
-  {
-    label: 'Responsable',
-    description: 'Cumplo con lo que asumo y cuido la calidad del detalle.',
-    icon: ShieldCheck,
-  },
-  {
-    label: 'Honesto',
-    description: 'Comunico con claridad y asumo mis errores a tiempo.',
-    icon: Handshake,
-  },
-  {
-    label: 'Aprendizaje rápido',
-    description: 'Asimilo nuevas herramientas y las pongo en práctica.',
-    icon: Zap,
-  },
+  { label: 'Colaborativo', description: 'Disfruto trabajar en equipo y compartir lo que aprendo.' },
+  { label: 'Responsable', description: 'Cumplo con lo que asumo y cuido la calidad del detalle.' },
+  { label: 'Honesto', description: 'Comunico con claridad y asumo mis errores a tiempo.' },
+  { label: 'Aprendizaje rápido', description: 'Asimilo nuevas herramientas y las pongo en práctica.' },
 ]
 
-/** Líneas del efecto typing del Hero (estilo terminal). */
+/** Líneas del efecto de escritura de la terminal. */
 export const terminalLines: string[] = [
   '$ whoami',
-  'Alejandro, desarrollador web fullstack',
-  '$ cat stack.txt',
-  'React · Node.js · MySQL · Python',
+  'Alejandro García, desarrollador web fullstack',
+  '$ cat formacion.txt',
+  'Tecnólogo en Análisis y Desarrollo de Software',
   '$ ls productos/',
   'marketplace/  sistema-pos/',
   '$ status',
-  'Disponible para proyectos y empleo ✔',
+  'Disponible para empleo y proyectos ✔',
 ]
 
 /**
@@ -89,4 +75,4 @@ export const terminalLines: string[] = [
 export const cvUrl: string | null = `${import.meta.env.BASE_URL}hoja_de_vida.pdf`
 
 /** Nombre con el que se descarga el CV (atributo `download`). */
-export const cvFileName = 'CV-Alejandro.pdf'
+export const cvFileName = 'CV-Alejandro-Garcia.pdf'

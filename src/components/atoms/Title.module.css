@@ -1,22 +1,14 @@
-.title {
-  letter-spacing: -0.02em;
-}
-
-.display {
-  font-size: clamp(2.7rem, 8.4vw, 5.4rem);
-  letter-spacing: -0.045em;
-  line-height: 1.02;
-}
-
 .xl {
-  font-size: clamp(2.1rem, 5vw, 3.25rem);
-  letter-spacing: -0.035em;
+  font-size: var(--title-lg);
+  letter-spacing: -0.04em;
 }
 
 .lg {
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-size: var(--title-md);
+  letter-spacing: -0.035em;
 }
 
 .md {
-  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-size: var(--title-sm);
+  line-height: 1.2;
 }

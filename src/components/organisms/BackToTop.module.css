@@ -1,26 +1,29 @@
 .button {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 16px;
+  bottom: 16px;
   z-index: 40;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background-image: var(--gradient-accent);
-  color: #04121a;
-  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
-  transition: transform var(--transition-fast);
+  background-color: rgba(19, 26, 40, 0.94);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-white);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .button:hover {
-  transform: translateY(-3px);
+  border-color: var(--color-muted);
+  background-color: var(--color-surface-2);
 }
 
 @media (min-width: 768px) {
   .button {
-    right: 32px;
-    bottom: 32px;
+    right: 28px;
+    bottom: 28px;
   }
 }

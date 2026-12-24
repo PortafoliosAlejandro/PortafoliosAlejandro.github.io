@@ -21,7 +21,7 @@ export function TechLogo({ id, size = 24, className, labelled = false }: TechLog
   if ('logo' in item && item.logo) {
     return (
       <svg
-        viewBox="0 0 24 24"
+        viewBox={'viewBox' in item ? item.viewBox : '0 0 24 24'}
         width={size}
         height={size}
         fill={item.color}

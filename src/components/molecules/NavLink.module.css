@@ -1,22 +1,39 @@
 .link {
   position: relative;
-  padding: 8px 12px;
-  border-radius: 999px;
-  font-size: 0.92rem;
+  display: block;
+  padding: 12px 12px;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--color-muted);
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast);
+  transition: color var(--transition-fast);
+}
+
+/* La línea crece desde la izquierda: gris al pasar el cursor, degradado si está activa. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: auto 12px 6px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--color-border-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
 }
 
 .link:hover {
   color: var(--color-white);
-  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.link:hover::after,
+.active::after {
+  transform: scaleX(1);
 }
 
 .active {
   color: var(--color-white);
-  background-color: rgba(34, 211, 238, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.25);
+}
+
+.active::after {
+  background: var(--gradient-accent);
 }
