@@ -5,6 +5,8 @@ export const profile = {
   location: 'Villavicencio, Colombia',
   availability: 'Disponible para empleo y proyectos',
   email: 'alejogarcia0324@gmail.com',
+  /** Con el indicativo del país y sin signos, como lo pide wa.me. */
+  whatsapp: '573124282291',
   github: 'https://github.com/pulposky',
   githubUser: 'pulposky',
   /** URL pública del portafolio (canónica). */
@@ -17,6 +19,9 @@ export const profile = {
 export function mailto(subject?: string): string {
   return `mailto:${profile.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
 }
+
+/** Abre un chat de WhatsApp con el mensaje ya escrito. */
+export const whatsappUrl = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent('Hola Alejandro, vi tu portafolio y quiero hablar contigo.')}`
 
 /**
  * Ancla a una sección. Incluye la raíz (`/#seccion`) para que también funcione

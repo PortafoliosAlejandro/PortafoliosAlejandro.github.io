@@ -1,8 +1,9 @@
 import { ArrowRight, Download } from 'lucide-react'
 import { Button } from '../atoms/Button'
 import { GithubIcon } from '../atoms/GithubIcon'
+import { WhatsappIcon } from '../atoms/WhatsappIcon'
 import { CopyEmail } from '../molecules/CopyEmail'
-import { cvFileName, cvUrl, mailto, profile } from '../../data/profile'
+import { cvFileName, cvUrl, mailto, profile, whatsappUrl } from '../../data/profile'
 import { Section } from '../templates/Section'
 import styles from './Contact.module.css'
 
@@ -26,7 +27,7 @@ export function Contact() {
       id="contacto"
       command="contact --now"
       title="¿Construimos algo juntos?"
-      description="Elige una opción y se abre tu correo con el asunto listo, o copia la dirección."
+      description="Elige una opción y se abre tu correo con el asunto listo, o escríbeme por WhatsApp."
     >
       <ul className={styles.intents}>
         {intents.map(({ title, text, subject }) => (
@@ -43,6 +44,9 @@ export function Contact() {
       </ul>
 
       <div className={styles.direct}>
+        <Button href={whatsappUrl} external icon={WhatsappIcon} size="lg">
+          Escribirme por WhatsApp
+        </Button>
         <a className={`text-link ${styles.email}`} href={mailto()}>
           {profile.email}
         </a>

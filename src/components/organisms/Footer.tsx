@@ -1,4 +1,4 @@
-import { cvFileName, cvUrl, mailto, navItems, profile, sectionHref } from '../../data/profile'
+import { cvFileName, cvUrl, mailto, navItems, profile, sectionHref, whatsappUrl } from '../../data/profile'
 import { marketplace, projects, sistemaPos } from '../../data/projects'
 import { useYear } from '../../hooks/useYear'
 import styles from './Footer.module.css'
@@ -51,6 +51,11 @@ export function Footer() {
             <div>
               <h2 className={styles.columnTitle}>Contacto</h2>
               <ul>
+                <li>
+                  <a href={whatsappUrl} {...external}>
+                    WhatsApp
+                  </a>
+                </li>
                 <li>
                   <a href={mailto()}>Correo</a>
                 </li>
